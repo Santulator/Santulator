@@ -4,11 +4,11 @@
  * Open Source Software published under the Apache Licence, Version 2.0.
  */
 
-@import "session.css"
-@import "participant-list.css"
-@import "about.css"
-@import "draw-wizard.css"
-@import "colours.css"
+@import "session.css";
+@import "participant-list.css";
+@import "about.css";
+@import "draw-wizard.css";
+@import "colours.css";
 
 .root * {
     -fx-font-family: "Helvetica";
