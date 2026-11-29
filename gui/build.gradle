@@ -40,7 +40,6 @@ dependencies {
     testImplementation 'ch.qos.logback:logback-classic:1.5.12'
 
     testRuntimeOnly 'commons-io:commons-io:2.18.0'
-    testRuntimeOnly 'org.testfx:openjfx-monocle:17.0.10'
 }
 
 javafx {
