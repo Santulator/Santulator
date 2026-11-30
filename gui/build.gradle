@@ -56,7 +56,12 @@ configurations.matching { it.name.endsWith('PmdAuxClasspath') }.configureEach {
     }
 }
 
+run {
+    jvmArgs '--enable-native-access=javafx.graphics'
+}
+
 test {
+    jvmArgs '--enable-native-access=ALL-UNNAMED'
     if (project.hasProperty("skipGuiTests")) {
         exclude 'io/github/santulator/gui/main/GuiTest*'
     }
