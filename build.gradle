@@ -27,6 +27,7 @@ sonar {
     properties {
         property 'sonar.host.url', 'https://sonarcloud.io'
         property 'sonar.organization', 'santulator'
+        property 'sonar.exclusions', '**/*.css'
     }
 }
 
