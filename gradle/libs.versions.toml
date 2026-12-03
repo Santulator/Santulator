@@ -1,0 +1,37 @@
+[versions]
+checkstyle = "14.4.0"
+jacoco = "0.8.16"
+javafx = "27.0.1.1"
+pmd = "7.29.0"
+poi = "5.3.0"
+slf4j = "2.0.16"
+spotbugs = "4.10.5"
+
+[libraries]
+apache-poi = { module = "org.apache.poi:poi", version.ref = "poi" }
+apache-poi-ooxml = { module = "org.apache.poi:poi-ooxml", version.ref = "poi" }
+bcprov = { module = "org.bouncycastle:bcprov-jdk15on", version = "1.70" }
+commons-io = { module = "commons-io:commons-io", version = "2.18.0" }
+commons-lang3 = { module = "org.apache.commons:commons-lang3", version = "3.17.0" }
+controlsfx = { module = "org.controlsfx:controlsfx", version = "11.1.2" }
+guice = { module = "com.google.inject:guice", version = "7.0.0" }
+hamcrest = { module = "org.hamcrest:hamcrest", version = "3.0" }
+ignite-guice = { module = "com.gluonhq:ignite-guice", version = "1.2.2" }
+jackson-databind = { module = "com.fasterxml.jackson.core:jackson-databind", version = "2.18.1" }
+janino = { module = "org.codehaus.janino:janino", version = "3.1.12" }
+jul-to-slf4j = { module = "org.slf4j:jul-to-slf4j", version.ref = "slf4j" }
+junit-jupiter = { module = "org.junit.jupiter:junit-jupiter", version = "5.13.4" }
+junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher", version = "1.13.4" }
+logback-classic = { module = "ch.qos.logback:logback-classic", version = "1.5.12" }
+mockito-junit-jupiter = { module = "org.mockito:mockito-junit-jupiter", version = "5.24.0" }
+openpdf = { module = "com.github.librepdf:openpdf", version = "1.3.30" }
+slf4j-api = { module = "org.slf4j:slf4j-api", version.ref = "slf4j" }
+spotbugs-annotations = { module = "com.github.spotbugs:spotbugs-annotations", version = "4.7.3" }
+testfx-junit5 = { module = "org.testfx:testfx-junit5", version = "4.0.18" }
+
+[plugins]
+javafx = { id = "org.openjfx.javafxplugin", version = "0.1.0" }
+release = { id = "net.researchgate.release", version = "3.2.0" }
+sonarqube = { id = "org.sonarqube", version = "7.6.0.18749" }
+spotbugs = { id = "com.github.spotbugs", version = "6.5.15" }
+versions = { id = "com.github.ben-manes.versions", version = "0.67.0" }
