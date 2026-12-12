@@ -44,13 +44,8 @@ In the article [Installable Java Apps with jpackage] you can read about how inst
 
 You can also find full, step-by-step instructions for creating the Santulator installable bundle in [PACKAGING.md](package/PACKAGING.md).
 
-# Open Source & Secret Santa with Santulator
+# Festive Colours with JavaFX CSS
 
-[![Open Source & Secret Santa with Santulator](/assets/Open-Source-And-Secret-Santa-With-Santulator.png)][Open Source & Secret Santa with Santulator]
-
-Over on the King Tech Blog you can read more about the project in [Open Source & Secret Santa with Santulator]. The article includes information about how JavaFX CSS is used to give Santulator a festive colour scheme.
-
-[![Before and after colours](/assets/Before-And-After-Colours.png)][Open Source & Secret Santa with Santulator]
+![Before and after colours](/assets/Before-And-After-Colours.png)
 
 [Installable Java Apps with jpackage]:https://vocabhunter.github.io/2021/07/10/installable-java-apps-with-jpackage.html
-[Open Source & Secret Santa with Santulator]:https://medium.com/techking/open-source-secret-santa-with-santulator-9101972359fc
