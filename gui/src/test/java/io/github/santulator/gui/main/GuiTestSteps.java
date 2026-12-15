@@ -6,7 +6,6 @@ package io.github.santulator.gui.main;
 
 import io.github.santulator.core.SantaException;
 import io.github.santulator.gui.dialogues.FileDialogueType;
-import io.github.santulator.gui.dialogues.FileFormatType;
 import io.github.santulator.gui.i18n.I18nKey;
 import io.github.santulator.gui.view.ParticipantCell;
 import io.github.santulator.test.core.TestFileManager;
@@ -106,7 +105,7 @@ public class GuiTestSteps {
         });
 
         step("Save the session", () -> {
-            validator.setUpFileDialogue(FileDialogueType.SAVE_SESSION, FileFormatType.SESSION, sessionFile);
+            validator.setUpFileDialogue(FileDialogueType.SAVE_SESSION, sessionFile);
             robot.clickOn("#buttonSave");
             validator.validateSavedSession(sessionFile, buildSimpleState());
         });
@@ -121,7 +120,7 @@ public class GuiTestSteps {
         });
 
         step("Import from spreadsheet", () -> {
-            validator.setUpFileDialogue(FileDialogueType.IMPORT_SESSION, FileFormatType.SPREADSHEET, GuiTestConstants.SPREADSHEET);
+            validator.setUpFileDialogue(FileDialogueType.IMPORT_SESSION, GuiTestConstants.SPREADSHEET);
             robot.clickOn("#buttonImport");
             verifyThat("#listParticipants", hasItems(5));
             verifyThat(participantNode(CLASS_FIELD_NAME, 0), hasText("Abigail"));
@@ -133,7 +132,7 @@ public class GuiTestSteps {
 
     public void part3RunDraw() {
         step("Open the saved session", () -> {
-            validator.setUpFileDialogue(FileDialogueType.OPEN_SESSION, FileFormatType.SESSION, sessionFile);
+            validator.setUpFileDialogue(FileDialogueType.OPEN_SESSION, sessionFile);
             robot.clickOn("#buttonOpen");
             verifyThat("#fieldDrawName", hasText(DRAW_NAME_1));
             verifyThat("#fieldPassword", hasText(PASSWORD));
@@ -157,7 +156,7 @@ public class GuiTestSteps {
         });
 
         step("Save the draw results", () -> {
-            validator.setUpFileDialogue(FileDialogueType.RUN_DRAW, FileFormatType.DRAW, drawDirectory);
+            validator.setUpFileDialogue(FileDialogueType.RUN_DRAW, drawDirectory);
             robot.clickOn("#buttonDraw2SaveResults");
             waitUntilEnabled("Next");
             verifyThat("#labelDraw2SavedDescription", hasText("Results saved in directory 'draw'"));
@@ -218,7 +217,7 @@ public class GuiTestSteps {
 
     public void part6Exit() {
         step("Reopen the saved session", () -> {
-            validator.setUpFileDialogue(FileDialogueType.OPEN_SESSION, FileFormatType.SESSION, sessionFile);
+            validator.setUpFileDialogue(FileDialogueType.OPEN_SESSION, sessionFile);
             robot.clickOn("#buttonOpen");
             verifyThat("#fieldDrawName", hasText(DRAW_NAME_1));
         });
@@ -237,7 +236,6 @@ public class GuiTestSteps {
         });
 
         step("Exit", () -> {
-            validator.setUpFileDialogue(FileDialogueType.SAVE_SESSION, FileFormatType.SESSION, sessionFile);
             robot.clickOn("#menuFile");
             robot.clickOn("#menuExit");
             robot.clickOn(lookup("#unsavedChanges", "Save"));

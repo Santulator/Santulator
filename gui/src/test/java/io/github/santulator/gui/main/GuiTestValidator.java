@@ -5,7 +5,6 @@
 package io.github.santulator.gui.main;
 
 import io.github.santulator.gui.dialogues.FileDialogueType;
-import io.github.santulator.gui.dialogues.FileFormatType;
 import io.github.santulator.gui.i18n.I18nKey;
 import io.github.santulator.model.SessionState;
 
@@ -20,7 +19,7 @@ public interface GuiTestValidator {
 
     void validateDraw(Path directory, String... names);
 
-    void setUpFileDialogue(FileDialogueType dialogueType, FileFormatType fileType, String file);
+    void setUpFileDialogue(FileDialogueType dialogueType, String file);
 
-    void setUpFileDialogue(FileDialogueType dialogueType, FileFormatType fileType, Path file);
+    void setUpFileDialogue(FileDialogueType dialogueType, Path file);
 }

@@ -26,7 +26,7 @@ mockito-junit-jupiter = { module = "org.mockito:mockito-junit-jupiter", version 
 openpdf = { module = "com.github.librepdf:openpdf", version = "1.4.3" }
 slf4j-api = { module = "org.slf4j:slf4j-api", version.ref = "slf4j" }
 spotbugs-annotations = { module = "com.github.spotbugs:spotbugs-annotations", version.ref = "spotbugs" }
-testfx-junit5 = { module = "org.testfx:testfx-junit5", version = "4.0.18" }
+testfx-core = { module = "org.testfx:testfx-core", version = "4.0.18" }
 
 [plugins]
 javafx = { id = "org.openjfx.javafxplugin", version = "0.1.0" }
