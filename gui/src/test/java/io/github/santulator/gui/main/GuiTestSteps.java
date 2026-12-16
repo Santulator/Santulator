@@ -9,8 +9,6 @@ import io.github.santulator.gui.dialogues.FileDialogueType;
 import io.github.santulator.gui.i18n.I18nKey;
 import io.github.santulator.gui.view.ParticipantCell;
 import io.github.santulator.test.core.TestFileManager;
-import javafx.application.Platform;
-import javafx.beans.value.ObservableBooleanValue;
 import javafx.scene.Node;
 import javafx.scene.control.TextInputControl;
 import javafx.scene.input.KeyCode;
@@ -22,21 +20,17 @@ import org.testfx.service.query.NodeQuery;
 import java.nio.file.Path;
 import java.util.Comparator;
 import java.util.Set;
-import java.util.concurrent.TimeUnit;
-import java.util.concurrent.TimeoutException;
 
+import static io.github.santulator.gui.main.GuiWaitTool.waitUntil;
 import static io.github.santulator.gui.view.ParticipantCell.*;
 import static io.github.santulator.test.session.TestSessionStateTool.*;
 import static org.testfx.api.FxAssert.verifyThat;
 import static org.testfx.matcher.control.ListViewMatchers.hasItems;
 import static org.testfx.util.NodeQueryUtils.hasText;
 import static org.testfx.util.NodeQueryUtils.isVisible;
-import static org.testfx.util.WaitForAsyncUtils.waitFor;
 
 public class GuiTestSteps {
     private static final Logger LOG = LoggerFactory.getLogger(GuiTestSteps.class);
-
-    private static final int BRIEF_PAUSE_MILLIS = 100;
 
     public static final Comparator<ParticipantCell> PARTICIPANT_CELL_COMPARATOR
         = Comparator.comparing(ParticipantCell::rowNumber, Comparator.nullsLast(Comparator.naturalOrder()));
@@ -270,38 +264,15 @@ public class GuiTestSteps {
     }
 
     private void waitUntilEnabled(final String query) {
-        ObservableBooleanValue property = robot.lookup(query).query().disableProperty().not();
+        Node node = robot.lookup(query).query();
 
-        waitForProperty(property, query);
-        briefPause();
+        waitUntil("%s enabled".formatted(query), () -> !node.isDisabled());
     }
 
     private void clearField(final String query) {
         TextInputControl control = robot.lookup(query).queryTextInputControl();
-        ObservableBooleanValue property = control.textProperty().isEmpty();
 
-        if (!property.get()) {
-            Platform.runLater(control::clear);
-            waitForProperty(property, query);
-            briefPause();
-        }
-    }
-
-    private void waitForProperty(final ObservableBooleanValue property, final String name) {
-        try {
-            waitFor(10, TimeUnit.SECONDS, property);
-        } catch (TimeoutException e) {
-            throw new SantaException(String.format("Timeout waiting for '%s'", name), e);
-        }
-    }
-
-    private void briefPause() {
-        try {
-            Thread.sleep(BRIEF_PAUSE_MILLIS);
-        } catch (final InterruptedException e) {
-            LOG.debug("Thread woken unexpectedly", e);
-            Thread.currentThread().interrupt();
-        }
+        robot.interact(control::clear);
     }
 
     private Node lookup(final String first, final String... queries) {
