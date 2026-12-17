@@ -166,7 +166,7 @@ public class ValidationServiceImpl implements ValidationService {
     private static ValidationError checkDrawPossible(final List<ParticipantModel> participants) {
         Map<String, Person> people = participantsStream(participants)
             .map(p -> new Person(p.getName(), p.getRole()))
-            .collect(toMap(Person::getName, identity()));
+            .collect(toMap(Person::name, identity()));
         List<Person> givers = peopleByRole(people, ParticipantRole::isGiver);
         List<Person> receivers = peopleByRole(people, ParticipantRole::isReceiver);
         Set<GiverAssignment> restrictions = participantsStream(participants)
@@ -184,7 +184,7 @@ public class ValidationServiceImpl implements ValidationService {
 
     private static List<Person> peopleByRole(final Map<String, Person> people, final Predicate<ParticipantRole> rolePredicate) {
         return people.values().stream()
-            .filter(p -> rolePredicate.test(p.getRole()))
+            .filter(p -> rolePredicate.test(p.role()))
             .toList();
     }
 

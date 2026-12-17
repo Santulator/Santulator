@@ -35,8 +35,8 @@ public class DrawServiceImpl implements DrawService {
     }
 
     private List<Person> participants(final DrawRequirements requirements, final Predicate<ParticipantRole> roleFilter) {
-        return requirements.getParticipants().stream()
-            .filter(p -> roleFilter.test(p.getRole()))
+        return requirements.participants().stream()
+            .filter(p -> roleFilter.test(p.role()))
             .toList();
     }
 
@@ -49,8 +49,8 @@ public class DrawServiceImpl implements DrawService {
     }
 
     private Set<GiverAssignment> restrictions(final DrawRequirements requirements) {
-        return requirements.getRestrictions().stream()
-            .map(r -> new GiverAssignment(r.getFromPerson(), r.getToPerson()))
+        return requirements.restrictions().stream()
+            .map(r -> new GiverAssignment(r.fromPerson(), r.toPerson()))
             .collect(toSet());
     }
 

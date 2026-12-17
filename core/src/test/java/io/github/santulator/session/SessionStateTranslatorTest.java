@@ -72,7 +72,7 @@ public class SessionStateTranslatorTest {
     }
 
     private void participant(final Person person, final String... exclusions) {
-        participant(person.getName(), person.getRole(), exclusions);
+        participant(person.name(), person.role(), exclusions);
     }
 
     private void participant(final String name, final ParticipantRole role, final String... exclusions) {
@@ -82,8 +82,8 @@ public class SessionStateTranslatorTest {
     private void validate(final Collection<Person> participants, final Collection<Restriction> restrictions) {
         DrawRequirements result = runTranslation();
 
-        assertEquals(Set.copyOf(participants), result.getParticipants());
-        assertEquals(Set.copyOf(restrictions), result.getRestrictions());
+        assertEquals(Set.copyOf(participants), result.participants());
+        assertEquals(Set.copyOf(restrictions), result.restrictions());
     }
 
     private DrawRequirements runTranslation() {
