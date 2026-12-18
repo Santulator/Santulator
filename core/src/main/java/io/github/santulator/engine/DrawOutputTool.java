@@ -24,7 +24,7 @@ public class DrawOutputTool {
     private final List<Person> participants = new ArrayList<>();
 
     public DrawOutputTool(final DrawRequirements requirements) {
-        participants.addAll(requirements.getParticipants());
+        participants.addAll(requirements.participants());
         Collections.shuffle(participants);
         if (REVEAL_NUMBERS) {
             revealNumbers();
@@ -40,16 +40,16 @@ public class DrawOutputTool {
         Person participant = participants.get(i);
         int displayNumber = i + 1;
 
-        LOG.info("{} = {}", displayNumber, participant.getName());
+        LOG.info("{} = {}", displayNumber, participant.name());
     }
 
     public void showSelection(final DrawSelection selection) {
-        selection.getGivers().forEach(this::showAssignment);
+        selection.givers().forEach(this::showAssignment);
     }
 
     private void showAssignment(final GiverAssignment assignment) {
-        String from = assignment.getFrom().getName();
-        int to = participants.indexOf(assignment.getTo()) + 1;
+        String from = assignment.from().name();
+        int to = participants.indexOf(assignment.to()) + 1;
 
         LOG.info("{} -> {}", from, to);
     }

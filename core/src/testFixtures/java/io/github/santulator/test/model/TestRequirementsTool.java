@@ -36,8 +36,8 @@ public final class TestRequirementsTool {
     }
 
     public static Person person(final DrawRequirements requirements, final String name) {
-        return requirements.getParticipants().stream()
-            .filter(p -> p.getName().equals(name))
+        return requirements.participants().stream()
+            .filter(p -> p.name().equals(name))
             .findFirst()
             .orElseThrow(() -> new SantaException(String.format("Person %s doesn't exist", name)));
     }

@@ -35,7 +35,7 @@ public class ProgressState {
 
     private boolean isFit(final int size, final int requestedPercent) {
         return requestedPercent <= MAX_PERCENT && sequence.stream()
-            .noneMatch(p -> requestedPercent >= p.getPercentage() && size < p.getTarget());
+            .noneMatch(p -> requestedPercent >= p.percentage() && size < p.target());
     }
 
     public boolean isComplete() {

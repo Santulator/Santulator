@@ -4,60 +4,29 @@
 
 package io.github.santulator.model;
 
-import org.apache.commons.lang3.builder.EqualsBuilder;
-import org.apache.commons.lang3.builder.HashCodeBuilder;
-
 import java.util.Collection;
 import java.util.Set;
+import java.util.stream.Stream;
 
-public final class DrawSelection {
-    private static final int INITIAL_BUFFER_SIZE = 100;
+import static java.util.stream.Collectors.joining;
 
-    private final Set<GiverAssignment> givers;
+public record DrawSelection(
+    Set<GiverAssignment> givers
+) {
+    public DrawSelection {
+        givers = Set.copyOf(givers);
+    }
 
     public DrawSelection(final Collection<GiverAssignment> givers) {
-        this.givers = Set.copyOf(givers);
-    }
-
-    public Set<GiverAssignment> getGivers() {
-        return givers;
-    }
-
-    @Override
-    public boolean equals(final Object o) {
-        if (this == o) {
-            return true;
-        }
-
-        if (o == null || getClass() != o.getClass()) {
-            return false;
-        }
-
-        DrawSelection selection = (DrawSelection) o;
-
-        return new EqualsBuilder()
-                .append(givers, selection.givers)
-                .isEquals();
-    }
-
-    @Override
-    public int hashCode() {
-        return new HashCodeBuilder()
-                .append(givers)
-                .toHashCode();
+        this(Set.copyOf(givers));
     }
 
     @Override
     public String toString() {
-        StringBuilder builder = new StringBuilder(INITIAL_BUFFER_SIZE);
-        builder.append("DRAW SELECTION");
-        for (GiverAssignment giver : givers) {
-            builder.append('\n')
-                .append(giver.getFrom().getName())
-                .append(" -> ")
-                .append(giver.getTo().getName());
-        }
+        Stream<String> assignments = givers.stream()
+            .map(g -> "%s -> %s".formatted(g.from().name(), g.to().name()));
 
-        return builder.toString();
+        return Stream.concat(Stream.of("DRAW SELECTION"), assignments)
+            .collect(joining("\n"));
     }
 }

@@ -26,8 +26,8 @@ public class SessionStateTranslatorImpl implements SessionStateTranslator {
     }
 
     private Stream<Restriction> restrictions(final Map<String, Person> people, final ParticipantState participant) {
-        return participant.getExclusions().stream()
-            .map(n -> new Restriction(person(people, participant.getName()), person(people, n)));
+        return participant.exclusions().stream()
+            .map(n -> new Restriction(person(people, participant.name()), person(people, n)));
     }
 
     private Person person(final Map<String, Person> people, final String name) {
@@ -44,13 +44,13 @@ public class SessionStateTranslatorImpl implements SessionStateTranslator {
         Map<String, Person> people = new HashMap<>();
 
         for (ParticipantState participant : participants) {
-            String name = participant.getName();
+            String name = participant.name();
             if (StringUtils.isBlank(name)) {
                 throw new SantaException("Empty participant name");
             } else if (people.containsKey(name)) {
                 throw new SantaException(String.format("Duplicate participant '%s'", name));
             } else {
-                people.put(name, new Person(name, participant.getRole()));
+                people.put(name, new Person(name, participant.role()));
             }
         }
 

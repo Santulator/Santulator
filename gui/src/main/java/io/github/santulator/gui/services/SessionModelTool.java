@@ -43,7 +43,7 @@ public class SessionModelTool {
     }
 
     private ParticipantModel buildParticipantModel(final ParticipantState state) {
-        return new ParticipantModel(state.getName(), state.getRole(), state.getExclusions());
+        return new ParticipantModel(state.name(), state.role(), state.exclusions());
     }
 
     public SessionState buildFileModel(final SessionModel model) {

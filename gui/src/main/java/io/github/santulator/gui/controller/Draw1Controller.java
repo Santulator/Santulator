@@ -108,7 +108,7 @@ public class Draw1Controller implements DrawController {
 
     private void reportDrawSuccess(final DrawSelection selection) {
         drawModel.setDrawSelection(selection);
-        applyDescription(DRAW1_SUCCESS, selection.getGivers().size());
+        applyDescription(DRAW1_SUCCESS, selection.givers().size());
     }
 
     private void reportDrawFailure(final SantaException e) {

@@ -4,7 +4,11 @@
 
 package io.github.santulator.session;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import io.github.santulator.core.SantaException;
+import io.github.santulator.model.ParticipantRole;
+import io.github.santulator.model.ParticipantState;
 import io.github.santulator.model.SessionState;
 import io.github.santulator.test.core.TestFileManager;
 import io.github.santulator.test.session.TestSessionStateTool;
@@ -20,6 +24,40 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class SessionSerialiserTest {
+    private static final ObjectMapper MAPPER = new ObjectMapper();
+
+    private static final String SIMPLE_JSON = """
+        {
+          "formatName": "santulator",
+          "formatVersion": 1,
+          "drawName": "My Draw",
+          "password": "Secret",
+          "participants": [
+            {
+              "name": "Albert",
+              "role": "GIVER",
+              "exclusions": ["Beryl", "Carla"]
+            },
+            {
+              "name": "Beryl",
+              "role": "BOTH",
+              "exclusions": []
+            }
+          ]
+        }
+        """;
+
+    private static final String NO_EXCLUSIONS_JSON = """
+        {
+          "participants": [
+            {
+              "name": "Albert",
+              "role": "GIVER"
+            }
+          ]
+        }
+        """;
+
     private TestFileManager files;
 
     private Path file;
@@ -72,6 +110,39 @@ public class SessionSerialiserTest {
         SessionState read = writeAndReadBackState1();
 
         assertNotEquals(state2, read, "Different state");
+    }
+
+    @Test
+    public void testSavedFormat() throws Exception {
+        JsonNode expected = MAPPER.readTree(SIMPLE_JSON);
+
+        target.write(file, buildSimpleState());
+
+        JsonNode actual = MAPPER.readTree(file.toFile());
+
+        assertEquals(expected, actual, "Saved format");
+    }
+
+    @Test
+    public void testMissingExclusions() throws Exception {
+        List<ParticipantState> expected = List.of(new ParticipantState("Albert", ParticipantRole.GIVER));
+
+        Files.writeString(file, NO_EXCLUSIONS_JSON);
+
+        assertEquals(expected, target.read(file).getParticipants(), "Participants");
+    }
+
+    private SessionState buildSimpleState() {
+        SessionState state = new SessionState();
+
+        state.setDrawName("My Draw");
+        state.setPassword("Secret");
+        state.setParticipants(List.of(
+            new ParticipantState("Albert", ParticipantRole.GIVER, "Beryl", "Carla"),
+            new ParticipantState("Beryl", ParticipantRole.BOTH)
+        ));
+
+        return state;
     }
 
     private SessionState writeAndReadBackState1() {

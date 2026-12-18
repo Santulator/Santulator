@@ -72,14 +72,14 @@ public class ProgressSequencerTest {
         for (ProgressPoint point : result) {
             validatePoint(previousPercent, currentTarget, point);
             ++currentTarget;
-            previousPercent = point.getPercentage();
+            previousPercent = point.percentage();
         }
     }
 
     private void validatePoint(final int previousPercent, final int currentTarget, final ProgressPoint point) {
         assertAll(
-            () -> assertEquals(currentTarget, point.getTarget()),
-            () -> assertTrue(point.getPercentage() >= previousPercent)
+            () -> assertEquals(currentTarget, point.target()),
+            () -> assertTrue(point.percentage() >= previousPercent)
         );
     }
 }

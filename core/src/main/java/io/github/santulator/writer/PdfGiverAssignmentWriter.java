@@ -54,9 +54,9 @@ public class PdfGiverAssignmentWriter implements GiverAssignmentWriter {
 
             document.open();
             document.add(header);
-            addParagraph(document, assignment.getFrom().getName(), FONT_SIZE_MAIN, Font.BOLDITALIC, Color.BLACK);
+            addParagraph(document, assignment.from().name(), FONT_SIZE_MAIN, Font.BOLDITALIC, Color.BLACK);
             addParagraph(document, phrase, FONT_SIZE_MAIN, Font.ITALIC, Color.BLACK);
-            addParagraph(document, assignment.getTo().getName(), FONT_SIZE_GIFT_RECEIVER, Font.BOLDITALIC, Color.RED);
+            addParagraph(document, assignment.to().name(), FONT_SIZE_GIFT_RECEIVER, Font.BOLDITALIC, Color.RED);
         } catch (Exception e) {
             throw new SantaException(String.format("Unable to create PDF '%s'", name), e);
         }

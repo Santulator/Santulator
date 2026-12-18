@@ -156,22 +156,22 @@ public class DrawServiceTest {
     }
 
     private Set<Person> participants(final DrawRequirements requirements, final Predicate<ParticipantRole> roleFilter) {
-        Set<Person> people = new HashSet<>(requirements.getParticipants());
+        Set<Person> people = new HashSet<>(requirements.participants());
 
-        people.removeIf(p -> !roleFilter.test(p.getRole()));
+        people.removeIf(p -> !roleFilter.test(p.role()));
 
         return people;
     }
 
     private Set<Person> givers(final DrawSelection selection) {
-        return selection.getGivers().stream()
-            .map(GiverAssignment::getFrom)
+        return selection.givers().stream()
+            .map(GiverAssignment::from)
             .collect(toSet());
     }
 
     private Set<Person> receivers(final DrawSelection selection) {
-        return selection.getGivers().stream()
-            .map(GiverAssignment::getTo)
+        return selection.givers().stream()
+            .map(GiverAssignment::to)
             .collect(toSet());
     }
 }

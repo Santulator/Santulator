@@ -30,10 +30,10 @@ public final class DrawValidationTool {
     }
 
     private static void validateRestrictions(final DrawRequirements requirements, final DrawSelection selection) {
-        Set<GiverAssignment> prohibited = requirements.getRestrictions().stream()
-            .map(r -> new GiverAssignment(r.getFromPerson(), r.getToPerson()))
+        Set<GiverAssignment> prohibited = requirements.restrictions().stream()
+            .map(r -> new GiverAssignment(r.fromPerson(), r.toPerson()))
             .collect(toSet());
-        Optional<GiverAssignment> badAssignment = selection.getGivers().stream()
+        Optional<GiverAssignment> badAssignment = selection.givers().stream()
             .filter(prohibited::contains)
             .findFirst();
 
@@ -43,40 +43,40 @@ public final class DrawValidationTool {
     }
 
     private static void validateRecipients(final DrawRequirements requirements, final DrawSelection selection) {
-        validateSide(requirements, selection, GiverAssignment::getTo, p1 -> p1.getRole().isReceiver(), "receiver");
+        validateSide(requirements, selection, GiverAssignment::to, p1 -> p1.role().isReceiver(), "receiver");
     }
 
     private static void validateGivers(final DrawRequirements requirements, final DrawSelection selection) {
-        validateSide(requirements, selection, GiverAssignment::getFrom, p1 -> p1.getRole().isGiver(), "giver");
+        validateSide(requirements, selection, GiverAssignment::from, p1 -> p1.role().isGiver(), "giver");
     }
 
     private static void validateSide(final DrawRequirements requirements, final DrawSelection selection, final Function<GiverAssignment, Person> extractSide,
                                      final Predicate<Person> roleFilter, final String sideName) {
-        Set<Person> expected = requirements.getParticipants().stream()
+        Set<Person> expected = requirements.participants().stream()
             .filter(roleFilter)
             .collect(toSet());
-        Map<Person, Long> appearances = selection.getGivers().stream()
+        Map<Person, Long> appearances = selection.givers().stream()
             .collect(groupingBy(extractSide, counting()));
 
         appearances.keySet().stream()
             .filter(p -> !expected.contains(p))
             .findFirst()
             .ifPresent(p -> {
-                throw new SantaException(String.format("Invalid %s '%s'", sideName, p.getName()));
+                throw new SantaException(String.format("Invalid %s '%s'", sideName, p.name()));
             });
         appearances.entrySet().stream()
             .filter(e -> e.getValue() > 1)
             .map(Map.Entry::getKey)
             .findFirst()
             .ifPresent(p -> {
-                throw new SantaException(String.format("Duplicate %s '%s'", sideName, p.getName()));
+                throw new SantaException(String.format("Duplicate %s '%s'", sideName, p.name()));
             });
-        requirements.getParticipants().stream()
+        requirements.participants().stream()
             .filter(roleFilter)
             .filter(key -> !appearances.containsKey(key))
             .findFirst()
             .ifPresent(p -> {
-                throw new SantaException(String.format("Missing %s '%s'", sideName, p.getName()));
+                throw new SantaException(String.format("Missing %s '%s'", sideName, p.name()));
             });
     }
 }

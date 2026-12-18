@@ -40,16 +40,16 @@ public class DrawSelectionWriterImpl implements DrawSelectionWriter {
         GiverAssignmentWriter writer = new PdfGiverAssignmentWriter(i18nBundleProvider);
 
         mkdir(dir);
-        selection.getGivers()
+        selection.givers()
             .forEach(assignment -> writeGiverAssignment(writer, assignment, password, onWriteComplete, dir));
 
         String timeText = String.format("%,d", Duration.ofNanos(System.nanoTime() - start).toMillis());
 
-        LOG.info("{} files written ({} ms)", selection.getGivers().size(), timeText);
+        LOG.info("{} files written ({} ms)", selection.givers().size(), timeText);
     }
 
     private void writeGiverAssignment(final GiverAssignmentWriter writer, final GiverAssignment assignment, final String password, final Runnable onWriteComplete, final Path dir) {
-        String name = assignment.getFrom().getName() + writer.getFormatSuffix();
+        String name = assignment.from().name() + writer.getFormatSuffix();
         Path file = dir.resolve(name);
 
         try (OutputStream out = Files.newOutputStream(file)) {
