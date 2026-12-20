@@ -10,7 +10,6 @@ import io.github.santulator.model.ParticipantState;
 import org.junit.jupiter.api.Test;
 
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.List;
 
 import static io.github.santulator.core.ExcelToolTest.*;
@@ -55,6 +54,6 @@ public class SessionImporterTest {
     }
 
     private Path getResourceFile(final String file) throws Exception {
-        return Paths.get(SessionImporterTest.class.getResource(file).toURI());
+        return Path.of(SessionImporterTest.class.getResource(file).toURI());
     }
 }

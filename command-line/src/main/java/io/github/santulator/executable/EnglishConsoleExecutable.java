@@ -7,7 +7,7 @@ package io.github.santulator.executable;
 import com.google.inject.Guice;
 import com.google.inject.Injector;
 
-import java.nio.file.Paths;
+import java.nio.file.Path;
 import java.util.Locale;
 
 public final class EnglishConsoleExecutable {
@@ -19,6 +19,6 @@ public final class EnglishConsoleExecutable {
         Injector injector = Guice.createInjector(new SantaModule(Locale.UK));
         SimpleSantaRunner runner = injector.getInstance(SimpleSantaRunner.class);
 
-        runner.run(Paths.get(args[0]), Paths.get(args[1]));
+        runner.run(Path.of(args[0]), Path.of(args[1]));
     }
 }

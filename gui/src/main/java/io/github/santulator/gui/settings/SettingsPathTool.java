@@ -9,7 +9,6 @@ import org.apache.commons.lang3.StringUtils;
 import org.apache.commons.lang3.SystemUtils;
 
 import java.nio.file.Path;
-import java.nio.file.Paths;
 
 public final class SettingsPathTool {
     private static final String SANTULATOR = "Santulator";
@@ -20,11 +19,11 @@ public final class SettingsPathTool {
 
     public static Path obtainSettingsFilePath(final String filename) {
         if (SystemUtils.IS_OS_WINDOWS && StringUtils.isNotBlank(getWindowsAppHome())) {
-            return Paths.get(getWindowsAppHome(), SANTULATOR, filename);
+            return Path.of(getWindowsAppHome(), SANTULATOR, filename);
         } else if (SystemUtils.IS_OS_MAC_OSX) {
-            return Paths.get(getUserHome(), "Library", SANTULATOR, filename);
+            return Path.of(getUserHome(), "Library", SANTULATOR, filename);
         } else {
-            return Paths.get(getUserHome(), ".Santulator", filename);
+            return Path.of(getUserHome(), ".Santulator", filename);
         }
     }
 
