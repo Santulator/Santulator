@@ -20,30 +20,25 @@ public enum ActionStatus {
     }
 
     public Optional<ActionStatus> beginSecondary() {
-        if (this == MAIN) {
-            return Optional.of(SECONDARY);
-        } else {
-            return Optional.empty();
-        }
+        return switch (this) {
+            case MAIN -> Optional.of(SECONDARY);
+            case SECONDARY, EXIT_FROM_MAIN, EXIT_FROM_SECONDARY -> Optional.empty();
+        };
     }
 
     public Optional<ActionStatus> beginExit() {
-        if (this == MAIN) {
-            return Optional.of(EXIT_FROM_MAIN);
-        } else if (this == SECONDARY) {
-            return Optional.of(EXIT_FROM_SECONDARY);
-        } else {
-            return Optional.empty();
-        }
+        return switch (this) {
+            case MAIN -> Optional.of(EXIT_FROM_MAIN);
+            case SECONDARY -> Optional.of(EXIT_FROM_SECONDARY);
+            case EXIT_FROM_MAIN, EXIT_FROM_SECONDARY -> Optional.empty();
+        };
     }
 
     public Optional<ActionStatus> complete() {
-        if (this == SECONDARY || this == EXIT_FROM_MAIN) {
-            return Optional.of(MAIN);
-        } else if (this == EXIT_FROM_SECONDARY) {
-            return Optional.of(SECONDARY);
-        } else {
-            return Optional.empty();
-        }
+        return switch (this) {
+            case SECONDARY, EXIT_FROM_MAIN -> Optional.of(MAIN);
+            case EXIT_FROM_SECONDARY -> Optional.of(SECONDARY);
+            case MAIN -> Optional.empty();
+        };
     }
 }
