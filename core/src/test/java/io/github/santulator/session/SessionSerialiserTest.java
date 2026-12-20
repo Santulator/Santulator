@@ -80,7 +80,9 @@ public class SessionSerialiserTest {
 
     @Test
     public void testNonexistentFile() {
-        assertThrows(SantaException.class, () -> target.read(Path.of("does-not-exist.json")));
+        Path missingFile = Path.of("does-not-exist.json");
+
+        assertThrows(SantaException.class, () -> target.read(missingFile));
     }
 
     @Test
