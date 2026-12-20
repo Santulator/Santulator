@@ -15,7 +15,7 @@ import java.util.Map;
 public class ParticipantSelectionTool {
     private static final int NO_SELECTION = Integer.MIN_VALUE;
 
-    private final ChangeListener<Boolean> listener = (old, o, v) -> onFocus();
+    private final ChangeListener<Boolean> listener = (_, _, _) -> onFocus();
 
     private final Map<TextField, Integer> fields = new IdentityHashMap<>();
 

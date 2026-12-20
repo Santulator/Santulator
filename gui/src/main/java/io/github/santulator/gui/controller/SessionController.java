@@ -52,7 +52,7 @@ public class SessionController {
 
         listParticipants.setSelectionModel(new NoSelectionModel<>());
         listParticipants.setItems(participants);
-        listParticipants.setCellFactory(p -> new ParticipantCell(i18nManager, tableTool::onActionButton, tableTool::onEnterPress, selectionTool));
+        listParticipants.setCellFactory(_ -> new ParticipantCell(i18nManager, tableTool::onActionButton, tableTool::onEnterPress, selectionTool));
 
         UnsavedChangesTool.createBindings(model);
     }

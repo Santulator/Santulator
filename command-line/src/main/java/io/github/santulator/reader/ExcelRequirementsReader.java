@@ -86,7 +86,7 @@ public class ExcelRequirementsReader implements RequirementsReader {
 
     private Map<String, Person> participantMap(final String name, final List<Person> participants) {
         return participants.stream()
-            .collect(toMap(Person::name, Function.identity(), (p1, p2) -> {
+            .collect(toMap(Person::name, Function.identity(), (p1, _) -> {
                 throw new SantaException(String.format(ERROR_DUPLICATE, p1, name));
             }));
     }

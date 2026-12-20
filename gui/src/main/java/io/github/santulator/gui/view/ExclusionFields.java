@@ -39,8 +39,8 @@ public class ExclusionFields {
         CustomTextField field = new CustomTextField();
 
         applyStyles(field, CLASS_FIELD_EXCLUSIONS, index);
-        field.textProperty().addListener((o, old, v) -> updateExclusions(model.getExclusions(), index, v));
-        field.setOnAction(e -> enterPressHandler.run());
+        field.textProperty().addListener((_, _, v) -> updateExclusions(model.getExclusions(), index, v));
+        field.setOnAction(_ -> enterPressHandler.run());
         field.setLeft(icon(FontAwesome.Glyph.USER_TIMES));
 
         return field;

@@ -38,7 +38,7 @@ public class SantulatorGuiExecutable extends Application {
 
     @Override
     public void start(final Stage stage) {
-        Thread.currentThread().setUncaughtExceptionHandler((t, e) -> logError(e));
+        Thread.currentThread().setUncaughtExceptionHandler((_, e) -> logError(e));
         try {
             context.init();
             santulatorGui.start(stage, STARTUP_NANOS);

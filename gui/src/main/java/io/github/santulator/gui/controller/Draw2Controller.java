@@ -82,7 +82,7 @@ public class Draw2Controller implements DrawController {
         this.windowSupplier = windowSupplier;
         labelDraw2Name.textProperty().bind(drawModel.drawNameProperty());
         labelDraw2SavedDescription.textProperty().bind(drawModel.completedSaveDescriptionProperty());
-        buttonDraw2SaveResults.setOnAction(e -> processSaveResults());
+        buttonDraw2SaveResults.setOnAction(_ -> processSaveResults());
         buttonDraw2SaveResults.disableProperty().bind(drawModel.drawSavedProperty());
         barDraw2Progress.progressProperty().bind(progressometer.progressProperty());
         drawModel.drawSavedProperty().bind(progressometer.completeProperty());

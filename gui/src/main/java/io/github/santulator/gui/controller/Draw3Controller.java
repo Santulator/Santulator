@@ -46,7 +46,7 @@ public class Draw3Controller implements DrawController {
     public void initialise(final DrawModel drawModel, final Supplier<Window> windowSupplier) {
         this.drawModel = drawModel;
         labelDraw3Name.textProperty().bind(drawModel.drawNameProperty());
-        buttonDraw3Open.setOnAction(e -> processOpenResults());
+        buttonDraw3Open.setOnAction(_ -> processOpenResults());
 
         if (StringUtils.isNotBlank(drawModel.getPassword())) {
             String message = i18nManager.text(DRAW3_PASSWORD_SET, drawModel.getPassword());

@@ -59,19 +59,19 @@ public class ParticipantCell extends ListCell<ParticipantModel> {
 
         applyStyle(this, CLASS_PARTICIPANT_CELL);
         applyStyle(fieldName, CLASS_FIELD_NAME);
-        fieldName.textProperty().addListener((o, old, v) -> lastItem.setName(v));
-        fieldName.setOnAction(e -> enterPressHandler.accept(lastItem));
+        fieldName.textProperty().addListener((_, _, v) -> lastItem.setName(v));
+        fieldName.setOnAction(_ -> enterPressHandler.accept(lastItem));
         fieldName.setLeft(icon(FontAwesome.Glyph.USER));
 
         applyStyle(labelRowNumber, CLASS_LABEL_ROW_NUMBER);
 
         applyStyle(choiceRole, CLASS_CHOICE_ROLE);
-        choiceRole.setOnAction(e -> lastItem.setRole(choiceRole.getValue()));
-        choiceRole.setCellFactory(p -> new RoleCell(i18nManager, true));
+        choiceRole.setOnAction(_ -> lastItem.setRole(choiceRole.getValue()));
+        choiceRole.setCellFactory(_ -> new RoleCell(i18nManager, true));
         choiceRole.setButtonCell(new RoleCell(i18nManager, false));
 
         applyStyle(buttonAction, CLASS_BUTTON_ACTION);
-        buttonAction.setOnAction(e -> actionButtonHandler.accept(lastItem));
+        buttonAction.setOnAction(_ -> actionButtonHandler.accept(lastItem));
 
         exclusionFields = new ExclusionFields(() -> enterPressHandler.accept(lastItem));
         lineBox = new HBox(labelRowNumber, buttonAction, fieldName, choiceRole, exclusionFields.getBox());
