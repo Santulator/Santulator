@@ -143,13 +143,11 @@ public class StatusManagerImpl implements StatusManager {
     }
 
     private String text(final I18nKey key, final ActionStatus status) {
-        if (status == ActionStatus.MAIN) {
-            return "";
-        } else if (status == ActionStatus.SECONDARY) {
-            return i18nManager.text(key);
-        } else {
-            return i18nManager.text(ACTION_EXIT);
-        }
+        return switch (status) {
+            case MAIN -> "";
+            case SECONDARY -> i18nManager.text(key);
+            case EXIT_FROM_MAIN, EXIT_FROM_SECONDARY -> i18nManager.text(ACTION_EXIT);
+        };
     }
 
     private I18nKey getActionKey() {

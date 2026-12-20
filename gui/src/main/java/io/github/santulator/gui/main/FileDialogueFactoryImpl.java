@@ -12,21 +12,14 @@ import jakarta.inject.Singleton;
 import javafx.stage.FileChooser;
 import javafx.stage.Window;
 
-import java.util.EnumMap;
-import java.util.Map;
-import java.util.function.Function;
-
 import static io.github.santulator.gui.dialogues.FileDialogueType.*;
 import static io.github.santulator.gui.dialogues.FileFormatType.DRAW;
-import static java.util.Collections.unmodifiableMap;
 
 @Singleton
 public class FileDialogueFactoryImpl implements FileDialogueFactory {
     private final I18nManager i18nManager;
 
     private final SettingsManager settingsManager;
-
-    private final Map<FileDialogueType, Function<Window, FileDialogue>> creators = buildCreatorMap();
 
     @Inject
     public FileDialogueFactoryImpl(final I18nManager i18nManager, final SettingsManager settingsManager) {
@@ -36,9 +29,12 @@ public class FileDialogueFactoryImpl implements FileDialogueFactory {
 
     @Override
     public FileDialogue create(final FileDialogueType type, final Window window) {
-        Function<Window, FileDialogue> factory = creators.get(type);
-
-        return factory.apply(window);
+        return switch (type) {
+            case OPEN_SESSION -> createOpenSessionDialogue(window);
+            case IMPORT_SESSION -> createImportSessionDialogue(window);
+            case SAVE_SESSION -> createSaveSessionDialogue(window);
+            case RUN_DRAW -> createRunDrawDialogue(window);
+        };
     }
 
     private FileDialogue createOpenSessionDialogue(final Window window) {
@@ -59,16 +55,5 @@ public class FileDialogueFactoryImpl implements FileDialogueFactory {
     private FileDialogue createRunDrawDialogue(final Window window) {
         return new DirectoryDialogueImpl(
             i18nManager, RUN_DRAW, DRAW, window, settingsManager, SettingsManager::getDrawPath, SettingsManager::setDrawPath);
-    }
-
-    private Map<FileDialogueType, Function<Window, FileDialogue>> buildCreatorMap() {
-        Map<FileDialogueType, Function<Window, FileDialogue>> map = new EnumMap<>(FileDialogueType.class);
-
-        map.put(OPEN_SESSION, this::createOpenSessionDialogue);
-        map.put(IMPORT_SESSION, this::createImportSessionDialogue);
-        map.put(SAVE_SESSION, this::createSaveSessionDialogue);
-        map.put(RUN_DRAW, this::createRunDrawDialogue);
-
-        return unmodifiableMap(map);
     }
 }
