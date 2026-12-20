@@ -132,14 +132,14 @@ public class MainController {
         handler(menuSaveAs, guiFileHandler::handleSaveAs);
         handler(buttonRunDraw, menuRunDraw, drawHandler::handleRunDraw);
 
-        menuWebsite.setOnAction(e -> desktopResourceTool.showWebPage(I18nKey.LINK_MAIN));
-        menuHowTo.setOnAction(e -> desktopResourceTool.showWebPage(I18nKey.LINK_HELP));
-        menuIssue.setOnAction(e -> desktopResourceTool.showWebPage(I18nKey.LINK_ISSUE));
-        menuAbout.setOnAction(e -> processAbout(stage));
+        menuWebsite.setOnAction(_ -> desktopResourceTool.showWebPage(I18nKey.LINK_MAIN));
+        menuHowTo.setOnAction(_ -> desktopResourceTool.showWebPage(I18nKey.LINK_HELP));
+        menuIssue.setOnAction(_ -> desktopResourceTool.showWebPage(I18nKey.LINK_ISSUE));
+        menuAbout.setOnAction(_ -> processAbout(stage));
 
         menuBar.setUseSystemMenuBar(environmentManager.useSystemMenuBar());
 
-        menuExit.setOnAction(e -> stage.fireEvent(new WindowEvent(stage, WindowEvent.WINDOW_CLOSE_REQUEST)));
+        menuExit.setOnAction(_ -> stage.fireEvent(new WindowEvent(stage, WindowEvent.WINDOW_CLOSE_REQUEST)));
         menuExit.setVisible(environmentManager.isExitOptionShown());
 
         prepareStatusInformation();
@@ -153,11 +153,11 @@ public class MainController {
     }
 
     private void handler(final MenuItem menuItem, final Runnable action) {
-        menuItem.setOnAction(e -> action.run());
+        menuItem.setOnAction(_ -> action.run());
     }
 
     private void handler(final Button button, final MenuItem menuItem, final Runnable action) {
-        EventHandler<ActionEvent> handler = e -> action.run();
+        EventHandler<ActionEvent> handler = _ -> action.run();
 
         button.setOnAction(handler);
         menuItem.setOnAction(handler);

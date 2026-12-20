@@ -59,8 +59,8 @@ public class ProgressSequencerTest {
 
         assertAll(
             () -> assertEquals(1000, result.size()),
-            () -> assertEquals(new ProgressPoint(20, 1), result.get(0)),
-            () -> assertEquals(new ProgressPoint(80, 1000), result.get(999)),
+            () -> assertEquals(new ProgressPoint(20, 1), result.getFirst()),
+            () -> assertEquals(new ProgressPoint(80, 1000), result.getLast()),
             () -> validateSequence(result)
         );
     }

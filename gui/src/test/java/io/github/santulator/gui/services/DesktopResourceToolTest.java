@@ -15,7 +15,6 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.function.Consumer;
 
 import static org.mockito.Mockito.verify;
@@ -24,7 +23,7 @@ import static org.mockito.Mockito.verify;
 public class DesktopResourceToolTest {
     private static final String WEB_PAGE = "WEB_PAGE";
 
-    private static final Path PATH = Paths.get("PATH");
+    private static final Path PATH = Path.of("PATH");
 
     private final I18nManager i18nManager = new I18nManagerImpl();
 

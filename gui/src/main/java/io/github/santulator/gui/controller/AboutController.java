@@ -43,10 +43,10 @@ public class AboutController {
     }
 
     public void initialise(final Stage stage) {
-        buttonClose.setOnAction(e -> stage.close());
-        linkWebsite.setOnAction(e -> desktopResourceTool.showWebPage(I18nKey.LINK_MAIN));
-        linkGithub.setOnAction(e -> desktopResourceTool.showWebPage(GuiConstants.GITHUB));
-        linkGithubStar.setOnAction(e -> desktopResourceTool.showWebPage(GuiConstants.GITHUB));
+        buttonClose.setOnAction(_ -> stage.close());
+        linkWebsite.setOnAction(_ -> desktopResourceTool.showWebPage(I18nKey.LINK_MAIN));
+        linkGithub.setOnAction(_ -> desktopResourceTool.showWebPage(GuiConstants.GITHUB));
+        linkGithubStar.setOnAction(_ -> desktopResourceTool.showWebPage(GuiConstants.GITHUB));
 
         labelVersion.setText(i18nManager.text(I18nKey.ABOUT_VERSION, BuildInfo.version()));
     }

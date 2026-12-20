@@ -8,7 +8,6 @@ import io.github.santulator.core.CoreConstants;
 import io.github.santulator.core.SantaException;
 
 import java.nio.file.Path;
-import java.nio.file.Paths;
 
 public final class FileNameTool {
     public static final String SESSION_SUFFIX = ".santa";
@@ -24,18 +23,11 @@ public final class FileNameTool {
     private static Path ensureFileHasSuffix(final Path file, final String suffix) {
         String filename = filename(file);
 
-        if (!filename.contains(".")) {
-            String newFilename = filename + suffix;
-            Path parent = file.getParent();
-
-            if (parent == null) {
-                return Paths.get(newFilename);
-            } else {
-                return parent.resolve(newFilename);
-            }
+        if (filename.contains(".")) {
+            return file;
+        } else {
+            return file.resolveSibling(filename + suffix);
         }
-
-        return file;
     }
 
     public static boolean isSessionFile(final Path file) {

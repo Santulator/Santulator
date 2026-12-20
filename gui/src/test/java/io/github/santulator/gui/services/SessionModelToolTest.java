@@ -13,7 +13,6 @@ import io.github.santulator.model.SessionState;
 import org.junit.jupiter.api.Test;
 
 import java.nio.file.Path;
-import java.nio.file.Paths;
 import java.util.List;
 
 import static io.github.santulator.test.session.TestSessionStateTool.*;
@@ -22,7 +21,7 @@ import static org.junit.jupiter.api.Assertions.*;
 public class SessionModelToolTest {
     private final I18nManager i18nManager = new I18nManagerImpl();
 
-    private static final Path FILE = Paths.get("FILE");
+    private static final Path FILE = Path.of("FILE");
 
     private static final int INDEX_ALBERT = 0;
 

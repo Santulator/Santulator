@@ -14,9 +14,9 @@ public final class UnsavedChangesTool {
     }
 
     public static void createBindings(final SessionModel model) {
-        model.drawNameProperty().addListener((o, old, v) -> markUnsavedChanges(model));
-        model.passwordProperty().addListener((o, old, v) -> markUnsavedChanges(model));
-        model.getParticipants().addListener((ListChangeListener<ParticipantModel>) c -> markUnsavedChanges(model));
+        model.drawNameProperty().addListener((_, _, _) -> markUnsavedChanges(model));
+        model.passwordProperty().addListener((_, _, _) -> markUnsavedChanges(model));
+        model.getParticipants().addListener((ListChangeListener<ParticipantModel>) _ -> markUnsavedChanges(model));
     }
 
     private static void markUnsavedChanges(final SessionModel model) {

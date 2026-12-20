@@ -10,7 +10,6 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.nio.file.Path;
-import java.nio.file.Paths;
 
 import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
@@ -20,7 +19,7 @@ public class DrawModelToolTest {
 
     private static final String SAVED_DESCRIPTION = "SAVED_DESCRIPTION";
 
-    private static final Path DIRECTORY = Paths.get("test");
+    private static final Path DIRECTORY = Path.of("test");
 
     private final DrawModel model = new DrawModel("Test Draw", "Secret Password");
 

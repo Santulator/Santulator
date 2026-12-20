@@ -47,7 +47,7 @@ public class ValidationServiceImpl implements ValidationService {
     }
 
     private static ValidationError checkInitialState(final List<ParticipantModel> participants) {
-        if (participants.size() == 2 && isEmptyName(participants.get(0))) {
+        if (participants.size() == 2 && isEmptyName(participants.getFirst())) {
             return new ValidationError(VALIDATION_COUNT, 0);
         } else {
             return null;

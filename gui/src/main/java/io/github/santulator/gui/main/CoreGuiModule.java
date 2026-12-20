@@ -26,7 +26,7 @@ import io.github.santulator.writer.DrawSelectionWriter;
 import io.github.santulator.writer.DrawSelectionWriterImpl;
 import jakarta.inject.Singleton;
 
-import java.nio.file.Paths;
+import java.nio.file.Path;
 import java.util.List;
 
 public class CoreGuiModule extends AbstractModule {
@@ -58,7 +58,7 @@ public class CoreGuiModule extends AbstractModule {
         ExternalEventBroker broker = new ExternalEventBrokerImpl();
 
         if (!args.isEmpty()) {
-            broker.openFile(Paths.get(args.get(0)));
+            broker.openFile(Path.of(args.getFirst()));
         }
 
         return broker;

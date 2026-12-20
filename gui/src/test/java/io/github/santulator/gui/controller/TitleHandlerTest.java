@@ -12,12 +12,11 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
 import java.nio.file.Path;
-import java.nio.file.Paths;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class TitleHandlerTest {
-    private static final Path SESSION_FILE = Paths.get("root", "saved.file");
+    private static final Path SESSION_FILE = Path.of("root", "saved.file");
 
     private static final String DEFAULT_DRAW_NAME = "My Secret Santa Draw";
 

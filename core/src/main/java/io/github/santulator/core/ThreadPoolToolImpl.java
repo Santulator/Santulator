@@ -8,28 +8,24 @@ import jakarta.inject.Singleton;
 
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
-import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.ThreadFactory;
 
 @Singleton
 public class ThreadPoolToolImpl implements ThreadPoolTool {
     private static final int CORE_POOL_SIZE = 3;
 
-    private final AtomicInteger nextThreadNumber = new AtomicInteger(1);
-
-    private final ScheduledExecutorService threadPool = Executors.newScheduledThreadPool(CORE_POOL_SIZE, r -> newDaemonThread(r, "gui-background-worker-"));
+    private final ScheduledExecutorService threadPool = Executors.newScheduledThreadPool(CORE_POOL_SIZE, daemonThreadFactory());
 
     @Override
     public ScheduledExecutorService guiThreadPool() {
         return threadPool;
     }
 
-    private Thread newDaemonThread(final Runnable r, final String prefix) {
-        int threadNumber = nextThreadNumber.getAndIncrement();
-        Thread thread = new Thread(r, prefix + threadNumber);
-
-        thread.setDaemon(true);
-
-        return thread;
+    private static ThreadFactory daemonThreadFactory() {
+        return Thread.ofPlatform()
+            .daemon()
+            .name("gui-background-worker-", 1)
+            .factory();
     }
 
     @Override

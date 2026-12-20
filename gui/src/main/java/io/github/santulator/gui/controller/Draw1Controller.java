@@ -79,7 +79,7 @@ public class Draw1Controller implements DrawController {
         this.drawModel = drawModel;
         labelDraw1Name.textProperty().bind(drawModel.drawNameProperty());
         labelDraw1Result.textProperty().bind(drawModel.completedDrawDescriptionProperty());
-        buttonDraw1RunDraw.setOnAction(e -> runDraw());
+        buttonDraw1RunDraw.setOnAction(_ -> runDraw());
         buttonDraw1RunDraw.disableProperty().bind(drawModel.drawStartedProperty());
         barDraw1Progress.progressProperty().bind(progressometer.progressProperty());
         drawModel.drawPerformedProperty().bind(progressometer.completeProperty());
