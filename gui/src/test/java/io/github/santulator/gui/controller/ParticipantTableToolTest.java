@@ -174,7 +174,7 @@ public class ParticipantTableToolTest {
         assertAll(
             () -> assertEquals(names.length + 1, participants.size()),
             () -> assertAll(placeholderValidationStream(names)),
-            () -> validatePlaceholder(names.length + 1, participants.get(participants.size() - 1))
+            () -> validatePlaceholder(names.length + 1, participants.getLast())
         );
     }
 

@@ -43,18 +43,10 @@ public final class ExclusionFieldTool {
     }
 
     private static void removeLastWithCascade(final List<String> exclusions) {
-        removeLast(exclusions);
-        while (!exclusions.isEmpty() && StringUtils.isBlank(lastElement(exclusions))) {
-            removeLast(exclusions);
+        exclusions.removeLast();
+        while (!exclusions.isEmpty() && StringUtils.isBlank(exclusions.getLast())) {
+            exclusions.removeLast();
         }
-    }
-
-    private static void removeLast(final List<String> exclusions) {
-        exclusions.remove(lastIndex(exclusions));
-    }
-
-    private static String lastElement(final List<String> exclusions) {
-        return exclusions.get(lastIndex(exclusions));
     }
 
     private static int lastIndex(final List<String> exclusions) {
