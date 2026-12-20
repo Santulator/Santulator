@@ -46,7 +46,8 @@ public class ThreadPoolToolTest {
 
         assertAll(
             () -> assertEquals(expectedName, worker.getName(), "Name"),
-            () -> assertTrue(worker.isDaemon(), "Daemon"));
+            () -> assertTrue(worker.isDaemon(), "Daemon")
+        );
     }
 
     private <T> T runOn(final Executor service, final Supplier<T> supplier) throws Exception {
