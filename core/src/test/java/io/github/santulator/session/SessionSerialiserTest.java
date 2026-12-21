@@ -10,11 +10,10 @@ import io.github.santulator.core.SantaException;
 import io.github.santulator.model.ParticipantRole;
 import io.github.santulator.model.ParticipantState;
 import io.github.santulator.model.SessionState;
-import io.github.santulator.test.core.TestFileManager;
 import io.github.santulator.test.session.TestSessionStateTool;
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -57,7 +56,8 @@ public class SessionSerialiserTest {
         }
         """;
 
-    private TestFileManager files;
+    @TempDir
+    private Path directory;
 
     private Path file;
 
@@ -68,14 +68,8 @@ public class SessionSerialiserTest {
     private final SessionSerialiser target = new SessionSerialiserImpl();
 
     @BeforeEach
-    public void setUp() throws Exception {
-        files = new TestFileManager(getClass());
-        file = files.addFile("file.json");
-    }
-
-    @AfterEach
-    public void tearDown() throws Exception {
-        files.cleanup();
+    public void setUp() {
+        file = directory.resolve("file.json");
     }
 
     @Test

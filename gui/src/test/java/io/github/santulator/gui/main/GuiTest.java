@@ -21,14 +21,13 @@ import io.github.santulator.gui.settings.SettingsManager;
 import io.github.santulator.gui.settings.SettingsManagerImpl;
 import io.github.santulator.model.SessionState;
 import io.github.santulator.session.SessionSerialiser;
-import io.github.santulator.test.core.TestFileManager;
 import javafx.stage.Stage;
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Timeout;
 import org.junit.jupiter.api.extension.ExtendWith;
+import org.junit.jupiter.api.io.TempDir;
 import org.mockito.ArgumentCaptor;
 import org.mockito.Captor;
 import org.mockito.Mock;
@@ -45,6 +44,7 @@ import java.util.stream.Stream;
 
 import static io.github.santulator.gui.main.GuiTestConstants.WINDOW_HEIGHT;
 import static io.github.santulator.gui.main.GuiTestConstants.WINDOW_WIDTH;
+import static io.github.santulator.test.core.TestResourceTool.copyResource;
 import static java.util.stream.Collectors.toSet;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.*;
@@ -54,7 +54,8 @@ import static org.testfx.api.FxToolkit.setupApplication;
 @ExtendWith(MockitoExtension.class)
 @Timeout(value = 5, unit = TimeUnit.MINUTES)
 public class GuiTest implements GuiTestValidator {
-    private TestFileManager manager;
+    @TempDir
+    private Path directory;
 
     @Mock
     private EnvironmentManager environmentManager;
@@ -90,9 +91,7 @@ public class GuiTest implements GuiTestValidator {
         when(environmentManager.isExitOptionShown()).thenReturn(true);
         when(placementManager.getMainWindow()).thenReturn(new Placement(WINDOW_WIDTH, WINDOW_HEIGHT));
 
-        manager = new TestFileManager(getClass());
-
-        Path settingsFile = manager.addFile(SettingsManagerImpl.SETTINGS_JSON);
+        Path settingsFile = directory.resolve(SettingsManagerImpl.SETTINGS_JSON);
         SettingsManager settingsManager = new SettingsManagerImpl(settingsFile);
 
         CoreGuiModule coreModule = new CoreGuiModule();
@@ -116,7 +115,7 @@ public class GuiTest implements GuiTestValidator {
     @Override
     public void setUpFileDialogue(final FileDialogueType dialogueType, final String file) {
         try {
-            setUpFileDialogue(dialogueType, manager.addCopy(file));
+            setUpFileDialogue(dialogueType, copyResource(directory, file));
         } catch (URISyntaxException | IOException e) {
             throw new SantaException("Unable to open file " + file, e);
         }
@@ -129,14 +128,9 @@ public class GuiTest implements GuiTestValidator {
         when(fileDialogue.getSelectedFile()).thenReturn(file);
     }
 
-    @AfterEach
-    public void tearDown() throws Exception {
-        manager.cleanup();
-    }
-
     @Test
     public void testWalkThrough() {
-        GuiTestSteps steps = new GuiTestSteps(new FxRobot(), this, manager);
+        GuiTestSteps steps = new GuiTestSteps(new FxRobot(), this, directory);
 
         steps.part1SetupDraw();
         steps.part2ChangeSessions();

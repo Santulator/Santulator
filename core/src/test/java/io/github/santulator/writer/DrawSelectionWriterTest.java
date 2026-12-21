@@ -7,10 +7,9 @@ package io.github.santulator.writer;
 import io.github.santulator.core.I18nBundleProvider;
 import io.github.santulator.model.DrawSelection;
 import io.github.santulator.model.GiverAssignment;
-import io.github.santulator.test.core.TestFileManager;
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -31,19 +30,14 @@ public class DrawSelectionWriterTest {
 
     private final DrawSelectionWriter target = new DrawSelectionWriterImpl(bundleProvider);
 
-    private TestFileManager manager;
+    @TempDir
+    private Path directory;
 
-    private Path dir;
+    private Path selectionDirectory;
 
     @BeforeEach
-    public void setUp() throws Exception {
-        manager = new TestFileManager(DrawSelectionWriterTest.class);
-        dir = manager.addFile("selection");
-    }
-
-    @AfterEach
-    public void tearDown() throws Exception {
-        manager.cleanup();
+    public void setUp() {
+        selectionDirectory = directory.resolve("selection");
     }
 
     @Test
@@ -51,7 +45,7 @@ public class DrawSelectionWriterTest {
         DrawSelection selection = selection();
         AtomicInteger callCount = new AtomicInteger();
 
-        target.writeDrawSelection(selection, dir, PASSWORD, callCount::incrementAndGet);
+        target.writeDrawSelection(selection, selectionDirectory, PASSWORD, callCount::incrementAndGet);
         validateFile(PERSON_ALBERT);
         validateFile(PERSON_BERYL);
         assertEquals(2, callCount.get());
@@ -68,7 +62,7 @@ public class DrawSelectionWriterTest {
 
     private void validateFile(final String person) throws Exception {
         String name = person + PdfGiverAssignmentWriter.FORMAT_SUFFIX;
-        Path file = dir.resolve(name);
+        Path file = selectionDirectory.resolve(name);
         long size = Files.size(file);
 
         assertTrue(size > 0, file + " file");
