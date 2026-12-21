@@ -6,11 +6,9 @@ package io.github.santulator.writer;
 
 import io.github.santulator.core.I18nBundleProvider;
 import io.github.santulator.model.GiverAssignment;
-import io.github.santulator.test.core.TestFileManager;
-import org.apache.commons.io.FileUtils;
-import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.io.TempDir;
 
 import java.io.OutputStream;
 import java.nio.file.Files;
@@ -25,20 +23,12 @@ public class PdfGiverAssignmentWriterTest {
 
     private Path file;
 
-    private TestFileManager manager;
+    @TempDir
+    private Path directory;
 
     @BeforeEach
-    public void setUp() throws Exception {
-        manager = new TestFileManager(PdfGiverAssignmentWriterTest.class);
-        file = manager.addFile("test.pdf");
-        if (Files.exists(file)) {
-            FileUtils.forceDelete(file.toFile());
-        }
-    }
-
-    @AfterEach
-    public void tearDown() throws Exception {
-        manager.cleanup();
+    public void setUp() {
+        file = directory.resolve("test.pdf");
     }
 
     @Test

@@ -8,7 +8,6 @@ import io.github.santulator.core.SantaException;
 import io.github.santulator.gui.dialogues.FileDialogueType;
 import io.github.santulator.gui.i18n.I18nKey;
 import io.github.santulator.gui.view.ParticipantCell;
-import io.github.santulator.test.core.TestFileManager;
 import javafx.scene.Node;
 import javafx.scene.control.TextInputControl;
 import javafx.scene.input.KeyCode;
@@ -45,12 +44,12 @@ public class GuiTestSteps {
 
     private int stepNo;
 
-    public GuiTestSteps(final FxRobot robot, final GuiTestValidator validator, final TestFileManager manager) {
+    public GuiTestSteps(final FxRobot robot, final GuiTestValidator validator, final Path directory) {
         this.robot = robot;
         this.validator = validator;
 
-        sessionFile = manager.addFile(GuiTestConstants.SESSION_1);
-        drawDirectory = manager.addFile("draw");
+        sessionFile = directory.resolve(GuiTestConstants.SESSION_1);
+        drawDirectory = directory.resolve("draw");
     }
 
     public void part1SetupDraw() {
