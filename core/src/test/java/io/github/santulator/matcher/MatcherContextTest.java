@@ -58,7 +58,7 @@ public class MatcherContextTest {
         OptionalInt result = target.allocateNextReceiver(MatcherContext.NO_RECEIVER_ALLOCATED);
 
         assertAll(
-            () -> assertEquals(0, result.orElseThrow()),
+            () -> assertEquals(OptionalInt.of(0), result),
             () -> assertEquals(Set.of(PERSON_2, PERSON_3), target.getRemainingReceivers())
         );
     }
@@ -69,7 +69,7 @@ public class MatcherContextTest {
         OptionalInt result = target.allocateNextReceiver(first.orElseThrow());
 
         assertAll(
-            () -> assertEquals(1, result.orElseThrow()),
+            () -> assertEquals(OptionalInt.of(1), result),
             () -> assertEquals(Set.of(PERSON_1, PERSON_3), target.getRemainingReceivers())
         );
     }
@@ -81,7 +81,7 @@ public class MatcherContextTest {
         OptionalInt result = target.allocateNextReceiver(second.orElseThrow());
 
         assertAll(
-            () -> assertEquals(2, result.orElseThrow()),
+            () -> assertEquals(OptionalInt.of(2), result),
             () -> assertEquals(Set.of(PERSON_1, PERSON_2), target.getRemainingReceivers())
         );
     }
@@ -94,7 +94,7 @@ public class MatcherContextTest {
         OptionalInt result = target.allocateNextReceiver(third.orElseThrow());
 
         assertAll(
-            () -> assertFalse(result.isPresent()),
+            () -> assertEquals(OptionalInt.empty(), result),
             () -> assertEquals(Set.of(PERSON_1, PERSON_2, PERSON_3), target.getRemainingReceivers())
         );
     }
@@ -106,9 +106,9 @@ public class MatcherContextTest {
         OptionalInt third = target.allocateNextReceiver(MatcherContext.NO_RECEIVER_ALLOCATED);
 
         assertAll(
-            () -> assertEquals(0, first.orElseThrow()),
-            () -> assertEquals(1, second.orElseThrow()),
-            () -> assertEquals(2, third.orElseThrow()),
+            () -> assertEquals(OptionalInt.of(0), first),
+            () -> assertEquals(OptionalInt.of(1), second),
+            () -> assertEquals(OptionalInt.of(2), third),
             () -> assertTrue(target.getRemainingReceivers().isEmpty())
         );
     }
@@ -127,9 +127,9 @@ public class MatcherContextTest {
         OptionalInt first = target.allocateNextReceiver(MatcherContext.NO_RECEIVER_ALLOCATED);
 
         assertAll(
-            () -> assertEquals(0, first.orElseThrow()),
-            () -> assertEquals(1, second.orElseThrow()),
-            () -> assertEquals(2, third.orElseThrow()),
+            () -> assertEquals(OptionalInt.of(0), first),
+            () -> assertEquals(OptionalInt.of(1), second),
+            () -> assertEquals(OptionalInt.of(2), third),
             () -> assertTrue(target.getRemainingReceivers().isEmpty())
         );
     }

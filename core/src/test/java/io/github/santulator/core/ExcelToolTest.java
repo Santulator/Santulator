@@ -6,14 +6,17 @@ package io.github.santulator.core;
 
 import org.junit.jupiter.api.Test;
 
+import java.io.IOException;
 import java.io.InputStream;
+import java.nio.file.Files;
 import java.util.Arrays;
 import java.util.List;
 
+import static io.github.santulator.test.core.TestResourceTool.resourcePath;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class ExcelToolTest {
-    private static final String PATH_PREFIX = "/spreadsheets/";
+    private static final String PATH_PREFIX = "spreadsheets/";
 
     public static final String FILE_UNREADABLE = PATH_PREFIX + "unreadable.xls";
 
@@ -57,8 +60,8 @@ public class ExcelToolTest {
         assertEquals(EXPECTED_CONTENT, content);
     }
 
-    private List<List<String>> load(final String name) throws Exception {
-        try (InputStream in = ExcelToolTest.class.getResourceAsStream(name)) {
+    private List<List<String>> load(final String name) throws IOException {
+        try (InputStream in = Files.newInputStream(resourcePath(name))) {
             return ExcelTool.readContent(name, in);
         }
     }

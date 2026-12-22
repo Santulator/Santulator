@@ -35,7 +35,6 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.testfx.api.FxRobot;
 
 import java.io.IOException;
-import java.net.URISyntaxException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Set;
@@ -116,8 +115,10 @@ public class GuiTest implements GuiTestValidator {
     public void setUpFileDialogue(final FileDialogueType dialogueType, final String file) {
         try {
             setUpFileDialogue(dialogueType, copyResource(directory, file));
-        } catch (URISyntaxException | IOException e) {
-            throw new SantaException("Unable to open file " + file, e);
+        } catch (final IOException e) {
+            String message = "Unable to open file %s".formatted(file);
+
+            throw new SantaException(message, e);
         }
     }
 
