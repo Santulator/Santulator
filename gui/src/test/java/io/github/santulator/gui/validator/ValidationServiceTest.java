@@ -40,7 +40,7 @@ public class ValidationServiceTest {
 
         Optional<ValidationError> result = target.validate(model);
 
-        assertFalse(result.isPresent());
+        assertEquals(Optional.empty(), result);
     }
 
     @Test
@@ -145,7 +145,6 @@ public class ValidationServiceTest {
     private void validate(final String expected) {
         Optional<ValidationError> result = target.validate(model);
 
-        assertTrue(result.isPresent());
-        assertEquals(expected, result.get().getMessage(i18nManager));
+        assertEquals(Optional.of(expected), result.map(error -> error.getMessage(i18nManager)));
     }
 }

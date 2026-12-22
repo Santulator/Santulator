@@ -11,8 +11,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
-import java.nio.file.Path;
-
+import static io.github.santulator.test.core.TestResourceTool.resourcePath;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
@@ -34,17 +33,13 @@ public class FormatHandlingTest {
     }
 
     @Test
-    public void testFormat1() throws Exception {
+    public void testFormat1() {
         SessionState state = readState(FORMAT_1);
 
         assertEquals(EXPECTED_STATE, state);
     }
 
-    private SessionState readState(final String name) throws Exception {
-        return target.read(getResourceFile(name));
-    }
-
-    private Path getResourceFile(final String file) throws Exception {
-        return Path.of(FormatHandlingTest.class.getResource("/" + file).toURI());
+    private SessionState readState(final String name) {
+        return target.read(resourcePath(name));
     }
 }

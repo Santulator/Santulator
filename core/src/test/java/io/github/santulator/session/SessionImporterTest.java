@@ -9,10 +9,10 @@ import io.github.santulator.model.ParticipantRole;
 import io.github.santulator.model.ParticipantState;
 import org.junit.jupiter.api.Test;
 
-import java.nio.file.Path;
 import java.util.List;
 
 import static io.github.santulator.core.ExcelToolTest.*;
+import static io.github.santulator.test.core.TestResourceTool.resourcePath;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
@@ -41,19 +41,13 @@ public class SessionImporterTest {
     }
 
     @Test
-    public void testContent() throws Exception {
+    public void testContent() {
         List<ParticipantState> content = load(FILE_TEST);
 
         assertEquals(expectedContent, content);
     }
 
-    private List<ParticipantState> load(final String name) throws Exception {
-        Path file = getResourceFile(name);
-
-        return target.importParticipants(file);
-    }
-
-    private Path getResourceFile(final String file) throws Exception {
-        return Path.of(SessionImporterTest.class.getResource(file).toURI());
+    private List<ParticipantState> load(final String name) {
+        return target.importParticipants(resourcePath(name));
     }
 }
