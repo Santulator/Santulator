@@ -53,12 +53,18 @@ public class ExcelRequirementsReader implements RequirementsReader {
                 try {
                     return ParticipantRole.valueOf(text.trim().toUpperCase(LOCALE));
                 } catch (IllegalArgumentException e) {
-                    throw new SantaException(String.format(ERROR_ROLE, name), e);
+                    String message = ERROR_ROLE
+                        .formatted(name);
+
+                    throw new SantaException(message, e);
                 }
             }
         }
 
-        throw new SantaException(String.format(ERROR_ROLE, name));
+        String message = ERROR_ROLE
+            .formatted(name);
+
+        throw new SantaException(message);
     }
 
     private List<Restriction> restrictions(final String name, final Map<String, Person> people, final List<List<String>> content) {
@@ -78,7 +84,10 @@ public class ExcelRequirementsReader implements RequirementsReader {
         Person toPerson = people.get(to);
 
         if (toPerson == null) {
-            throw new SantaException(String.format(ERROR_UNKNOWN, to, name));
+            String message = ERROR_UNKNOWN
+                .formatted(to, name);
+
+            throw new SantaException(message);
         }
 
         return new Restriction(fromPerson, toPerson);
@@ -87,7 +96,10 @@ public class ExcelRequirementsReader implements RequirementsReader {
     private Map<String, Person> participantMap(final String name, final List<Person> participants) {
         return participants.stream()
             .collect(toMap(Person::name, Function.identity(), (p1, _) -> {
-                throw new SantaException(String.format(ERROR_DUPLICATE, p1, name));
+                String message = ERROR_DUPLICATE
+                    .formatted(p1, name);
+
+                throw new SantaException(message);
             }));
     }
 
@@ -105,7 +117,10 @@ public class ExcelRequirementsReader implements RequirementsReader {
             .findFirst();
 
         result.ifPresent(i -> {
-            throw new SantaException(String.format(ERROR_BLANK, i + 1, name));
+            String message = ERROR_BLANK
+                .formatted(i + 1, name);
+
+            throw new SantaException(message);
         });
     }
 }

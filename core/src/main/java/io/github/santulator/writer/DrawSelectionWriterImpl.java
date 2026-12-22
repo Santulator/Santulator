@@ -43,7 +43,8 @@ public class DrawSelectionWriterImpl implements DrawSelectionWriter {
         selection.givers()
             .forEach(assignment -> writeGiverAssignment(writer, assignment, password, onWriteComplete, dir));
 
-        String timeText = String.format("%,d", Duration.ofNanos(System.nanoTime() - start).toMillis());
+        String timeText = "%,d"
+            .formatted(Duration.ofNanos(System.nanoTime() - start).toMillis());
 
         LOG.info("{} files written ({} ms)", selection.givers().size(), timeText);
     }
@@ -56,7 +57,10 @@ public class DrawSelectionWriterImpl implements DrawSelectionWriter {
             writer.writeGiverAssignment(name, assignment, out, password);
             onWriteComplete.run();
         } catch (IOException | NoClassDefFoundError e) {
-            throw new SantaException(String.format(ERROR_ASSIGNMENT, file), e);
+            String message = ERROR_ASSIGNMENT
+                .formatted(file);
+
+            throw new SantaException(message, e);
         }
     }
 
@@ -64,7 +68,10 @@ public class DrawSelectionWriterImpl implements DrawSelectionWriter {
         try {
             Files.createDirectories(dir);
         } catch (IOException e) {
-            throw new SantaException(String.format(ERROR_DIR, dir), e);
+            String message = ERROR_DIR
+                .formatted(dir);
+
+            throw new SantaException(message, e);
         }
     }
 }

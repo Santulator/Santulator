@@ -15,7 +15,7 @@ import java.util.List;
 import java.util.Set;
 import java.util.function.Predicate;
 
-import static java.util.stream.Collectors.toSet;
+import static java.util.stream.Collectors.toUnmodifiableSet;
 
 @Singleton
 public class DrawServiceImpl implements DrawService {
@@ -51,7 +51,7 @@ public class DrawServiceImpl implements DrawService {
     private Set<GiverAssignment> restrictions(final DrawRequirements requirements) {
         return requirements.restrictions().stream()
             .map(r -> new GiverAssignment(r.fromPerson(), r.toPerson()))
-            .collect(toSet());
+            .collect(toUnmodifiableSet());
     }
 
 }

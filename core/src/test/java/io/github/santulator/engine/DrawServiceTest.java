@@ -11,7 +11,6 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
 
-import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
 import java.util.function.Predicate;
@@ -19,7 +18,7 @@ import java.util.stream.IntStream;
 
 import static io.github.santulator.test.model.TestRequirementsTool.REQUIREMENTS;
 import static io.github.santulator.test.model.TestRequirementsTool.person;
-import static java.util.stream.Collectors.toSet;
+import static java.util.stream.Collectors.toUnmodifiableSet;
 import static org.junit.jupiter.api.Assertions.*;
 
 public class DrawServiceTest {
@@ -136,7 +135,7 @@ public class DrawServiceTest {
         RequirementsBuilder builder = new RequirementsBuilder();
 
         IntStream.range(0, LARGE_DRAW_PARTICIPANTS)
-            .mapToObj(i -> String.format("%d", i))
+            .mapToObj(Integer::toString)
             .forEachOrdered(i -> builder.person(i, ParticipantRole.BOTH));
 
         validateNondeterministic(builder.build());
@@ -156,22 +155,20 @@ public class DrawServiceTest {
     }
 
     private Set<Person> participants(final DrawRequirements requirements, final Predicate<ParticipantRole> roleFilter) {
-        Set<Person> people = new HashSet<>(requirements.participants());
-
-        people.removeIf(p -> !roleFilter.test(p.role()));
-
-        return people;
+        return requirements.participants().stream()
+            .filter(p -> roleFilter.test(p.role()))
+            .collect(toUnmodifiableSet());
     }
 
     private Set<Person> givers(final DrawSelection selection) {
         return selection.givers().stream()
             .map(GiverAssignment::from)
-            .collect(toSet());
+            .collect(toUnmodifiableSet());
     }
 
     private Set<Person> receivers(final DrawSelection selection) {
         return selection.givers().stream()
             .map(GiverAssignment::to)
-            .collect(toSet());
+            .collect(toUnmodifiableSet());
     }
 }

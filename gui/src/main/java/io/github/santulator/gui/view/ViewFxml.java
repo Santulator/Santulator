@@ -31,7 +31,10 @@ public enum ViewFxml {
 
             return loader.load();
         } catch (final IOException e) {
-            throw new SantaException(String.format("Unable to load FXML '%s'", name), e);
+            String message = "Unable to load FXML '%s'"
+                .formatted(name);
+
+            throw new SantaException(message, e);
         }
     }
 

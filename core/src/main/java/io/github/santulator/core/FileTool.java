@@ -57,6 +57,9 @@ public final class FileTool {
     }
 
     private static SantaException buildError(final Path file, final String errorTemplate, final Throwable e) {
-        return new SantaException(String.format(errorTemplate, file), e);
+        String message = errorTemplate
+            .formatted(file);
+
+        return new SantaException(message, e);
     }
 }

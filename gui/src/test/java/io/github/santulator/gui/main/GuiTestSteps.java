@@ -255,11 +255,18 @@ public class GuiTestSteps {
             .sorted(PARTICIPANT_CELL_COMPARATOR)
             .skip(row)
             .findFirst()
-            .orElseThrow(() -> new SantaException(String.format("Unable to find participant row %d", row)));
+            .orElseThrow(() -> missingRow(row));
 
         return robot.from(cell)
             .lookup("." + style)
             .query();
+    }
+
+    private SantaException missingRow(final int row) {
+        String message = "Unable to find participant row %d"
+            .formatted(row);
+
+        return new SantaException(message);
     }
 
     private void waitUntilEnabled(final String query) {
