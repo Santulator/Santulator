@@ -99,7 +99,7 @@ public class StatusManagerImpl implements StatusManager {
 
         LOG.debug("Perform: {}", key);
 
-        model.setText(String.format("%s: '%s'...", i18nManager.text(key), FileNameTool.filename(file)));
+        model.setText("%s: '%s'...".formatted(i18nManager.text(key), FileNameTool.filename(file)));
     }
 
     @Override

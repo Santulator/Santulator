@@ -32,13 +32,16 @@ public final class DrawValidationTool {
     private static void validateRestrictions(final DrawRequirements requirements, final DrawSelection selection) {
         Set<GiverAssignment> prohibited = requirements.restrictions().stream()
             .map(r -> new GiverAssignment(r.fromPerson(), r.toPerson()))
-            .collect(toSet());
+            .collect(toUnmodifiableSet());
         Optional<GiverAssignment> badAssignment = selection.givers().stream()
             .filter(prohibited::contains)
             .findFirst();
 
         badAssignment.ifPresent(giverAssignment -> {
-            throw new SantaException(String.format("Bad present assignment %s", giverAssignment));
+            String message = "Bad present assignment %s"
+                .formatted(giverAssignment);
+
+            throw new SantaException(message);
         });
     }
 
@@ -54,7 +57,7 @@ public final class DrawValidationTool {
                                      final Predicate<Person> roleFilter, final String sideName) {
         Set<Person> expected = requirements.participants().stream()
             .filter(roleFilter)
-            .collect(toSet());
+            .collect(toUnmodifiableSet());
         Map<Person, Long> appearances = selection.givers().stream()
             .collect(groupingBy(extractSide, counting()));
 
@@ -62,21 +65,30 @@ public final class DrawValidationTool {
             .filter(p -> !expected.contains(p))
             .findFirst()
             .ifPresent(p -> {
-                throw new SantaException(String.format("Invalid %s '%s'", sideName, p.name()));
+                String message = "Invalid %s '%s'"
+                    .formatted(sideName, p.name());
+
+                throw new SantaException(message);
             });
         appearances.entrySet().stream()
             .filter(e -> e.getValue() > 1)
             .map(Map.Entry::getKey)
             .findFirst()
             .ifPresent(p -> {
-                throw new SantaException(String.format("Duplicate %s '%s'", sideName, p.name()));
+                String message = "Duplicate %s '%s'"
+                    .formatted(sideName, p.name());
+
+                throw new SantaException(message);
             });
         requirements.participants().stream()
             .filter(roleFilter)
             .filter(key -> !appearances.containsKey(key))
             .findFirst()
             .ifPresent(p -> {
-                throw new SantaException(String.format("Missing %s '%s'", sideName, p.name()));
+                String message = "Missing %s '%s'"
+                    .formatted(sideName, p.name());
+
+                throw new SantaException(message);
             });
     }
 }

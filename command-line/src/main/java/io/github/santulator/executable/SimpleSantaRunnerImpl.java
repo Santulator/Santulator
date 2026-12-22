@@ -57,7 +57,10 @@ public class SimpleSantaRunnerImpl implements SimpleSantaRunner {
             tool.showSelection(selection);
             LOG.info("Selection complete");
         } catch (IOException e) {
-            throw new SantaException(String.format("Unable to read file '%s'", input), e);
+            String message = "Unable to read file '%s'"
+                .formatted(input);
+
+            throw new SantaException(message, e);
         }
     }
 }

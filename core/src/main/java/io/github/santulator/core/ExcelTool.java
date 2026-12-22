@@ -32,7 +32,10 @@ public final class ExcelTool {
                 .filter(l -> !l.isEmpty())
                 .toList();
         } catch (final Exception e) {
-            throw new SantaException(String.format(ERROR_READ, name), e);
+            String message = ERROR_READ
+                .formatted(name);
+
+            throw new SantaException(message, e);
         }
     }
 

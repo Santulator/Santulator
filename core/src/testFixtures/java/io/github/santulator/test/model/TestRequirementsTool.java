@@ -39,6 +39,13 @@ public final class TestRequirementsTool {
         return requirements.participants().stream()
             .filter(p -> p.name().equals(name))
             .findFirst()
-            .orElseThrow(() -> new SantaException(String.format("Person %s doesn't exist", name)));
+            .orElseThrow(() -> unknownPerson(name));
+    }
+
+    private static SantaException unknownPerson(final String name) {
+        String message = "Person %s doesn't exist"
+            .formatted(name);
+
+        return new SantaException(message);
     }
 }

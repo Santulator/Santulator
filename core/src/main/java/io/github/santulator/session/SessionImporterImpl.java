@@ -33,12 +33,18 @@ public class SessionImporterImpl implements SessionImporter {
                 .toList();
 
             if (result.isEmpty()) {
-                throw new SantaException(String.format("No participants found in file '%s'", file));
+                String message = "No participants found in file '%s'"
+                    .formatted(file);
+
+                throw new SantaException(message);
             } else {
                 return result;
             }
         } catch (IOException e) {
-            throw new SantaException(String.format("Unable to read file '%s'", file), e);
+            String message = "Unable to read file '%s'"
+                .formatted(file);
+
+            throw new SantaException(message, e);
         }
     }
 }

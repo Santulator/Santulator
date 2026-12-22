@@ -50,7 +50,10 @@ public enum FileFormatType {
         FileFormatType result = TYPES.get(filter.getExtensions());
 
         if (result == null) {
-            throw new SantaException("Unknown type " + filter.getDescription());
+            String message = "Unknown type %s"
+                .formatted(filter.getDescription());
+
+            throw new SantaException(message);
         } else {
             return result;
         }

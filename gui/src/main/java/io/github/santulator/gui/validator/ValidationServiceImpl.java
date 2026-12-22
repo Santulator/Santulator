@@ -118,7 +118,7 @@ public class ValidationServiceImpl implements ValidationService {
     private static ValidationError checkUnknownExclusion(final List<ParticipantModel> participants) {
         Set<String> names = participantsStream(participants)
             .map(ParticipantModel::getName)
-            .collect(toSet());
+            .collect(toUnmodifiableSet());
 
         return participantsStream(participants)
             .map(p -> checkUnknownExclusion(names, p))
@@ -171,7 +171,7 @@ public class ValidationServiceImpl implements ValidationService {
         List<Person> receivers = peopleByRole(people, ParticipantRole::isReceiver);
         Set<GiverAssignment> restrictions = participantsStream(participants)
             .flatMap(p -> restrictions(people, p))
-            .collect(toSet());
+            .collect(toUnmodifiableSet());
         MatchingEngine engine = new MatchingEngine(givers, receivers, restrictions);
         Optional<?> match = engine.findMatch();
 

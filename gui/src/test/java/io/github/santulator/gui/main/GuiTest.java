@@ -44,7 +44,7 @@ import java.util.stream.Stream;
 import static io.github.santulator.gui.main.GuiTestConstants.WINDOW_HEIGHT;
 import static io.github.santulator.gui.main.GuiTestConstants.WINDOW_WIDTH;
 import static io.github.santulator.test.core.TestResourceTool.copyResource;
-import static java.util.stream.Collectors.toSet;
+import static java.util.stream.Collectors.toUnmodifiableSet;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.mockito.Mockito.*;
 import static org.testfx.api.FxToolkit.registerPrimaryStage;
@@ -165,14 +165,17 @@ public class GuiTest implements GuiTestValidator {
     public void validateDraw(final Path directory, final String... names) {
         try (Stream<Path> files = Files.list(directory)) {
             Set<Path> result = files
-                .collect(toSet());
+                .collect(toUnmodifiableSet());
             Set<Path> expected = Stream.of(names)
                 .map(directory::resolve)
-                .collect(toSet());
+                .collect(toUnmodifiableSet());
 
             assertEquals(expected, result);
         } catch (final IOException e) {
-            throw new SantaException(String.format("Unable to list directory '%s'", directory), e);
+            String message = "Unable to list directory '%s'"
+                .formatted(directory);
+
+            throw new SantaException(message, e);
         }
     }
 }

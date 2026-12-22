@@ -8,10 +8,12 @@ import io.github.santulator.core.SantaException;
 import io.github.santulator.model.*;
 import org.apache.commons.lang3.StringUtils;
 
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.stream.Stream;
+
+import static java.util.function.Function.identity;
+import static java.util.stream.Collectors.toMap;
 
 public class SessionStateTranslatorImpl implements SessionStateTranslator {
     @Override
@@ -34,26 +36,32 @@ public class SessionStateTranslatorImpl implements SessionStateTranslator {
         Person person = people.get(name);
 
         if (person == null) {
-            throw new SantaException(String.format("Unknown person '%s'", name));
+            String message = "Unknown person '%s'".formatted(name);
+
+            throw new SantaException(message);
         } else {
             return person;
         }
     }
 
     private Map<String, Person> buildMap(final List<ParticipantState> participants) {
-        Map<String, Person> people = new HashMap<>();
+        return participants.stream()
+            .map(SessionStateTranslatorImpl::toPerson)
+            .collect(toMap(Person::name, identity(), (p, _) -> {
+                String message = "Duplicate participant '%s'"
+                    .formatted(p.name());
 
-        for (ParticipantState participant : participants) {
-            String name = participant.name();
-            if (StringUtils.isBlank(name)) {
-                throw new SantaException("Empty participant name");
-            } else if (people.containsKey(name)) {
-                throw new SantaException(String.format("Duplicate participant '%s'", name));
-            } else {
-                people.put(name, new Person(name, participant.role()));
-            }
+                throw new SantaException(message);
+            }));
+    }
+
+    private static Person toPerson(final ParticipantState participant) {
+        String name = participant.name();
+
+        if (StringUtils.isBlank(name)) {
+            throw new SantaException("Empty participant name");
+        } else {
+            return new Person(name, participant.role());
         }
-
-        return people;
     }
 }
