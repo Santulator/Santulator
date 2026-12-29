@@ -11,8 +11,10 @@ import io.github.santulator.engine.DrawOutputTool;
 import io.github.santulator.engine.DrawService;
 import io.github.santulator.model.DrawRequirements;
 import io.github.santulator.model.DrawSelection;
+import io.github.santulator.model.Person;
 import io.github.santulator.reader.RequirementsReader;
 import io.github.santulator.writer.DrawSelectionWriter;
+import io.github.santulator.writer.PrintableNameTool;
 import jakarta.inject.Inject;
 import jakarta.inject.Singleton;
 import org.slf4j.Logger;
@@ -23,6 +25,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.List;
 
 @Singleton
 public class SimpleSantaRunnerImpl implements SimpleSantaRunner {
@@ -50,6 +53,9 @@ public class SimpleSantaRunnerImpl implements SimpleSantaRunner {
     public void run(final Path input, final Path output) {
         try (InputStream in = new BufferedInputStream(Files.newInputStream(input))) {
             DrawRequirements requirements = reader.read(input.toString(), in);
+
+            rejectUnprintableNames(requirements);
+
             DrawSelection selection = drawService.draw(requirements);
             DrawOutputTool tool = new DrawOutputTool(requirements);
 
@@ -61,6 +67,21 @@ public class SimpleSantaRunnerImpl implements SimpleSantaRunner {
                 .formatted(input);
 
             throw new SantaException(message, e);
+        }
+    }
+
+    private void rejectUnprintableNames(final DrawRequirements requirements) {
+        List<String> names = requirements.participants().stream()
+            .map(Person::name)
+            .filter(name -> !PrintableNameTool.findUnprintable(name).isEmpty())
+            .sorted()
+            .toList();
+
+        if (!names.isEmpty()) {
+            String message = "Unable to print these names properly: %s"
+                .formatted(String.join(", ", names));
+
+            throw new SantaException(message);
         }
     }
 }

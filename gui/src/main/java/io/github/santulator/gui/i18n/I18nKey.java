@@ -59,6 +59,7 @@ public enum I18nKey {
 
     VALIDATION_COUNT("validation.count"),
     VALIDATION_NAME("validation.name"),
+    VALIDATION_NAME_UNPRINTABLE("validation.name.unprintable"),
     VALIDATION_DUPLICATE("validation.duplicate"),
     VALIDATION_MORE_GIVERS("validation.more.givers"),
     VALIDATION_MORE_RECEIVERS("validation.more.receivers"),
