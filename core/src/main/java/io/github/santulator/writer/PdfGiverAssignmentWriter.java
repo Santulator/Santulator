@@ -83,7 +83,7 @@ public class PdfGiverAssignmentWriter implements GiverAssignmentWriter {
 
     private void addParagraph(final Document document, final String text, final float size, final BaseFont baseFont, final Color colour) {
         Font font = new Font(baseFont, size, Font.NORMAL, colour);
-        Paragraph paragraph = new Paragraph(text, font);
+        Paragraph paragraph = new Paragraph(PdfFontTool.joinAccents(text), font);
 
         paragraph.setAlignment(Element.ALIGN_CENTER);
 

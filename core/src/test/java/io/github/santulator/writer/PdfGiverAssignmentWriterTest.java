@@ -51,6 +51,11 @@ public class PdfGiverAssignmentWriterTest {
         assertEquals(List.of(giver, PHRASE, receiver), readLines(write(giver, receiver, PASSWORD)));
     }
 
+    @Test
+    public void testSeparateAccents() throws Exception {
+        assertEquals(List.of("José", PHRASE, "Dvořák"), readLines(write("Jose\u0301", "Dvor\u030Ca\u0301k", PASSWORD)));
+    }
+
     @ParameterizedTest
     @ValueSource(strings = {PASSWORD, "año"})
     public void testPassword(final String password) throws Exception {
