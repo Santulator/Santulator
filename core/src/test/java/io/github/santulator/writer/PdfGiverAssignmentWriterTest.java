@@ -4,17 +4,19 @@
 
 package io.github.santulator.writer;
 
-import io.github.santulator.core.CoreConstants;
 import io.github.santulator.core.I18nBundleProvider;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.openpdf.text.exceptions.BadPasswordException;
 import org.openpdf.text.pdf.PdfReader;
+import org.openpdf.text.pdf.PdfWriter;
 import org.openpdf.text.pdf.parser.PdfTextExtractor;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.nio.charset.StandardCharsets;
 import java.util.List;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -45,13 +47,14 @@ public class PdfGiverAssignmentWriterTest {
         assertEquals(List.of(giver, PHRASE, receiver), readLines(write(giver, receiver, PASSWORD)));
     }
 
-    @Test
-    public void testPassword() throws Exception {
-        byte[] pdf = write(GIVER, RECEIVER, PASSWORD);
+    @ParameterizedTest
+    @ValueSource(strings = {PASSWORD, "año"})
+    public void testPassword(final String password) throws Exception {
+        byte[] pdf = write(GIVER, RECEIVER, password);
 
-        try (PdfReader reader = open(pdf)) {
+        try (PdfReader reader = open(pdf, password)) {
             assertAll(
-                () -> assertTrue(reader.isEncrypted(), "Encrypted"),
+                () -> assertEquals(PdfWriter.ENCRYPTION_AES_256_V3, reader.getCryptoMode(), "Encryption"),
                 () -> assertThrows(BadPasswordException.class, () -> new PdfReader(pdf), "No password")
             );
         }
@@ -73,7 +76,7 @@ public class PdfGiverAssignmentWriterTest {
     }
 
     private List<String> readLines(final byte[] pdf) throws IOException {
-        try (PdfReader reader = open(pdf)) {
+        try (PdfReader reader = open(pdf, PASSWORD)) {
             return new PdfTextExtractor(reader).getTextFromPage(1)
                 .lines()
                 .map(String::strip)
@@ -82,7 +85,7 @@ public class PdfGiverAssignmentWriterTest {
         }
     }
 
-    private PdfReader open(final byte[] pdf) throws IOException {
-        return new PdfReader(pdf, PASSWORD.getBytes(CoreConstants.CHARSET));
+    private PdfReader open(final byte[] pdf, final String password) throws IOException {
+        return new PdfReader(pdf, password.getBytes(StandardCharsets.UTF_8));
     }
 }

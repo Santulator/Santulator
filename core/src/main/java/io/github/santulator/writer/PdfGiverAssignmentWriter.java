@@ -71,7 +71,7 @@ public class PdfGiverAssignmentWriter implements GiverAssignmentWriter {
         if (StringUtils.isNotBlank(password)) {
             byte[] bytes = password.getBytes(CoreConstants.CHARSET);
 
-            writer.setEncryption(bytes, null, PdfWriter.ALLOW_PRINTING, PdfWriter.STANDARD_ENCRYPTION_128);
+            writer.setEncryption(bytes, null, PdfWriter.ALLOW_PRINTING, PdfWriter.ENCRYPTION_AES_256_V3);
         }
         writer.createXmpMetadata();
     }
