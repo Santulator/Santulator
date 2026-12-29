@@ -23,9 +23,6 @@ dependencies {
     testFixturesImplementation libs.junit.jupiter
 
     runtimeOnly libs.logback.classic
-
-    // This is required by OpenPDF for password protection
-    runtimeOnly libs.bcprov
 }
 
 sonar {

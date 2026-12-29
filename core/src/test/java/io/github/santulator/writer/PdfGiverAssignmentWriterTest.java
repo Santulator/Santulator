@@ -4,14 +4,14 @@
 
 package io.github.santulator.writer;
 
-import com.lowagie.text.exceptions.BadPasswordException;
-import com.lowagie.text.pdf.PdfReader;
-import com.lowagie.text.pdf.parser.PdfTextExtractor;
 import io.github.santulator.core.CoreConstants;
 import io.github.santulator.core.I18nBundleProvider;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
-import org.junit.jupiter.params.provider.ValueSource;
+import org.junit.jupiter.params.provider.CsvSource;
+import org.openpdf.text.exceptions.BadPasswordException;
+import org.openpdf.text.pdf.PdfReader;
+import org.openpdf.text.pdf.parser.PdfTextExtractor;
 
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
@@ -34,13 +34,15 @@ public class PdfGiverAssignmentWriterTest {
 
     private final GiverAssignmentWriter target = new PdfGiverAssignmentWriter(bundleProvider);
 
-    @ParameterizedTest
-    @ValueSource(strings = {"Beryl", "José Ñandú", "Zoë Müller", "O’Brien"})
-    public void testText(final String name) throws Exception {
-        assertAll(
-            () -> assertEquals(List.of(name, PHRASE, RECEIVER), readLines(write(name, RECEIVER, PASSWORD)), "Giver"),
-            () -> assertEquals(List.of(GIVER, PHRASE, name), readLines(write(GIVER, name, PASSWORD)), "Receiver")
-        );
+    @ParameterizedTest(name = "{0} gives to {1}")
+    @CsvSource(delimiter = '|', textBlock = """
+    Albert     | Beryl
+    José Ñandú | Zoë Müller
+    Zoë Müller | O’Brien
+    O’Brien    | José Ñandú
+    """)
+    public void testText(final String giver, final String receiver) throws Exception {
+        assertEquals(List.of(giver, PHRASE, receiver), readLines(write(giver, receiver, PASSWORD)));
     }
 
     @Test

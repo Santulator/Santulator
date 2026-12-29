@@ -56,7 +56,7 @@ public class DrawSelectionWriterImpl implements DrawSelectionWriter {
         try (OutputStream out = Files.newOutputStream(file)) {
             writer.writeGiverAssignment(name, assignment, out, password);
             onWriteComplete.run();
-        } catch (IOException | NoClassDefFoundError e) {
+        } catch (IOException e) {
             String message = ERROR_ASSIGNMENT
                 .formatted(file);
 

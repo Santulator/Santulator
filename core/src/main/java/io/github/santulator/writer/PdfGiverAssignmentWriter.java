@@ -4,13 +4,13 @@
 
 package io.github.santulator.writer;
 
-import com.lowagie.text.*;
-import com.lowagie.text.pdf.PdfWriter;
 import io.github.santulator.core.CoreConstants;
 import io.github.santulator.core.I18nBundleProvider;
 import io.github.santulator.core.SantaException;
 import io.github.santulator.model.GiverAssignment;
 import org.apache.commons.lang3.StringUtils;
+import org.openpdf.text.*;
+import org.openpdf.text.pdf.PdfWriter;
 
 import java.awt.Color;
 import java.io.IOException;
