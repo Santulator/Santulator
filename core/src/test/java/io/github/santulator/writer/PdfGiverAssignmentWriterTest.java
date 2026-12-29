@@ -38,10 +38,14 @@ public class PdfGiverAssignmentWriterTest {
 
     @ParameterizedTest(name = "{0} gives to {1}")
     @CsvSource(delimiter = '|', textBlock = """
-    Albert     | Beryl
-    José Ñandú | Zoë Müller
-    Zoë Müller | O’Brien
-    O’Brien    | José Ñandú
+    Albert          | Beryl
+    José Ñandú      | Zoë Müller
+    Zoë Müller      | O’Brien
+    O’Brien         | José Ñandú
+    Fiona Griffiths | Łukasz Żak
+    Łukasz Żak      | Γιώργος
+    Γιώργος         | Дмитрий
+    Дмитрий         | Fiona Griffiths
     """)
     public void testText(final String giver, final String receiver) throws Exception {
         assertEquals(List.of(giver, PHRASE, receiver), readLines(write(giver, receiver, PASSWORD)));
