@@ -5,6 +5,8 @@
 package io.github.santulator.core;
 
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
 import java.io.IOException;
 import java.io.InputStream;
@@ -26,6 +28,12 @@ public class ExcelToolTest {
 
     public static final String FILE_TEST = PATH_PREFIX + "test.xls";
 
+    private static final String FILE_TEST_XLSX = PATH_PREFIX + "test.xlsx";
+
+    private static final String FILE_FORMULA = PATH_PREFIX + "formula.xls";
+
+    private static final String FILE_FORMULA_XLSX = PATH_PREFIX + "formula.xlsx";
+
     private static final String[][] EXPECTED_CONTENT_ARRAY = {
         {null, "B1"},
         {"A1", "B2", "C3"},
@@ -35,6 +43,8 @@ public class ExcelToolTest {
     private static final List<List<String>> EXPECTED_CONTENT = Arrays.stream(EXPECTED_CONTENT_ARRAY)
         .map(Arrays::asList)
         .toList();
+
+    private static final List<List<String>> EXPECTED_FORMULA = List.of(List.of("Ann", "Lee", "Ann Lee"));
 
     @Test
     public void testUnreadable() {
@@ -53,11 +63,20 @@ public class ExcelToolTest {
         assertTrue(content.isEmpty());
     }
 
-    @Test
-    public void testContent() throws Exception {
-        List<List<String>> content = load(FILE_TEST);
+    @ParameterizedTest
+    @ValueSource(strings = {FILE_TEST, FILE_TEST_XLSX})
+    public void testContent(final String name) throws Exception {
+        List<List<String>> content = load(name);
 
         assertEquals(EXPECTED_CONTENT, content);
+    }
+
+    @ParameterizedTest
+    @ValueSource(strings = {FILE_FORMULA, FILE_FORMULA_XLSX})
+    public void testFormula(final String name) throws Exception {
+        List<List<String>> content = load(name);
+
+        assertEquals(EXPECTED_FORMULA, content);
     }
 
     private List<List<String>> load(final String name) throws IOException {
