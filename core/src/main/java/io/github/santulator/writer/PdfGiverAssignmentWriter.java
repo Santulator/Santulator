@@ -4,13 +4,14 @@
 
 package io.github.santulator.writer;
 
-import com.lowagie.text.*;
-import com.lowagie.text.pdf.PdfWriter;
 import io.github.santulator.core.CoreConstants;
 import io.github.santulator.core.I18nBundleProvider;
 import io.github.santulator.core.SantaException;
 import io.github.santulator.model.GiverAssignment;
 import org.apache.commons.lang3.StringUtils;
+import org.openpdf.text.*;
+import org.openpdf.text.pdf.BaseFont;
+import org.openpdf.text.pdf.PdfWriter;
 
 import java.awt.Color;
 import java.io.IOException;
@@ -23,11 +24,13 @@ public class PdfGiverAssignmentWriter implements GiverAssignmentWriter {
 
     private static final String HEADER_IMAGE = "/images/header.png";
 
-    private static final String FONT_NAME = "Times-Roman";
+    private static final String FONT_ITALIC = "/fonts/LiberationSerif-Italic.ttf";
 
-    private static final int FONT_SIZE_MAIN = 16;
+    private static final String FONT_BOLD_ITALIC = "/fonts/LiberationSerif-BoldItalic.ttf";
 
-    private static final int FONT_SIZE_GIFT_RECEIVER = 20;
+    private static final float FONT_SIZE_MAIN = 16;
+
+    private static final float FONT_SIZE_GIFT_RECEIVER = 20;
 
     private static final float IMAGE_SCALE_PERCENTAGE = 30;
 
@@ -35,12 +38,18 @@ public class PdfGiverAssignmentWriter implements GiverAssignmentWriter {
 
     private final String phrase;
 
+    private final BaseFont italic;
+
+    private final BaseFont boldItalic;
+
     public PdfGiverAssignmentWriter(final I18nBundleProvider provider) {
         try {
             this.header = Image.getInstance(PdfGiverAssignmentWriter.class.getResource(HEADER_IMAGE));
             this.phrase = provider.bundle().getString(KEY_PHRASE);
+            this.italic = loadFont(FONT_ITALIC);
+            this.boldItalic = loadFont(FONT_BOLD_ITALIC);
         } catch (final IOException e) {
-            throw new SantaException("Unable to load header image", e);
+            throw new SantaException("Unable to load PDF resources", e);
         }
     }
 
@@ -54,9 +63,9 @@ public class PdfGiverAssignmentWriter implements GiverAssignmentWriter {
 
             document.open();
             document.add(header);
-            addParagraph(document, assignment.from().name(), FONT_SIZE_MAIN, Font.BOLDITALIC, Color.BLACK);
-            addParagraph(document, phrase, FONT_SIZE_MAIN, Font.ITALIC, Color.BLACK);
-            addParagraph(document, assignment.to().name(), FONT_SIZE_GIFT_RECEIVER, Font.BOLDITALIC, Color.RED);
+            addParagraph(document, assignment.from().name(), FONT_SIZE_MAIN, boldItalic, Color.BLACK);
+            addParagraph(document, phrase, FONT_SIZE_MAIN, italic, Color.BLACK);
+            addParagraph(document, assignment.to().name(), FONT_SIZE_GIFT_RECEIVER, boldItalic, Color.RED);
         } catch (Exception e) {
             String message = "Unable to create PDF '%s'"
                 .formatted(name);
@@ -65,19 +74,23 @@ public class PdfGiverAssignmentWriter implements GiverAssignmentWriter {
         }
     }
 
+    private static BaseFont loadFont(final String path) throws IOException {
+        return BaseFont.createFont(path, BaseFont.IDENTITY_H, BaseFont.EMBEDDED);
+    }
+
     private void handleMetaData(final OutputStream out, final String password, final Document document) {
         PdfWriter writer = PdfWriter.getInstance(document, out);
 
         if (StringUtils.isNotBlank(password)) {
             byte[] bytes = password.getBytes(CoreConstants.CHARSET);
 
-            writer.setEncryption(bytes, null, PdfWriter.ALLOW_PRINTING, PdfWriter.STANDARD_ENCRYPTION_128);
+            writer.setEncryption(bytes, null, PdfWriter.ALLOW_PRINTING, PdfWriter.ENCRYPTION_AES_256_V3);
         }
         writer.createXmpMetadata();
     }
 
-    private void addParagraph(final Document document, final String text, final int size, final int style, final Color colour) {
-        Font font = FontFactory.getFont(FONT_NAME, size, style, colour);
+    private void addParagraph(final Document document, final String text, final float size, final BaseFont baseFont, final Color colour) {
+        Font font = new Font(baseFont, size, Font.NORMAL, colour);
         Paragraph paragraph = new Paragraph(text, font);
 
         paragraph.setAlignment(Element.ALIGN_CENTER);
