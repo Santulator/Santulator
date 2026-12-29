@@ -69,6 +69,22 @@ public class PdfGiverAssignmentWriterTest {
         }
     }
 
+    @ParameterizedTest(name = "{0} opens with {1}")
+    @CsvSource(delimiter = '|', textBlock = """
+    secret    | secret               | false
+    año       | año                  | false
+    año       | an\u0303o            | true
+    an\u0303o | año                  | false
+    pässwörd  | pa\u0308sswo\u0308rd | true
+    """)
+    public void testPasswordAccents(final String password, final String typed, final boolean isOwner) throws Exception {
+        try (PdfReader reader = open(write(GIVER, RECEIVER, password), typed)) {
+            reader.setModificationAllowedWithoutOwnerPassword(false);
+
+            assertEquals(isOwner, reader.isOpenedWithFullPermissions(), "Full permissions");
+        }
+    }
+
     @Test
     public void testNoPassword() throws Exception {
         try (PdfReader reader = new PdfReader(write(GIVER, RECEIVER, NO_PASSWORD))) {

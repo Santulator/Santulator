@@ -4,7 +4,6 @@ import io.github.santulator.core.SantaException;
 import org.openpdf.text.pdf.BaseFont;
 
 import java.io.IOException;
-import java.text.Normalizer;
 
 final class PdfFontTool {
     private static final String FONT_ITALIC = "/fonts/LiberationSerif-Italic.ttf";
@@ -21,10 +20,6 @@ final class PdfFontTool {
 
     static BaseFont nameFont() {
         return loadFont(FONT_BOLD_ITALIC);
-    }
-
-    static String joinAccents(final String text) {
-        return Normalizer.normalize(text, Normalizer.Form.NFC);
     }
 
     private static BaseFont loadFont(final String path) {

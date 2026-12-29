@@ -30,6 +30,8 @@ public class PdfGiverAssignmentWriter implements GiverAssignmentWriter {
 
     private static final float IMAGE_SCALE_PERCENTAGE = 30;
 
+    private static final byte[] NO_OWNER_PASSWORD = {};
+
     private final Image header;
 
     private final String phrase;
@@ -74,16 +76,28 @@ public class PdfGiverAssignmentWriter implements GiverAssignmentWriter {
         PdfWriter writer = PdfWriter.getInstance(document, out);
 
         if (StringUtils.isNotBlank(password)) {
-            byte[] bytes = password.getBytes(CoreConstants.CHARSET);
+            String userPassword = AccentTool.joinAccents(password);
+            byte[] userBytes = userPassword.getBytes(CoreConstants.CHARSET);
+            byte[] ownerBytes = ownerPasswordForPreview(userPassword);
 
-            writer.setEncryption(bytes, null, PdfWriter.ALLOW_PRINTING, PdfWriter.ENCRYPTION_AES_256_V3);
+            writer.setEncryption(userBytes, ownerBytes, PdfWriter.ALLOW_PRINTING, PdfWriter.ENCRYPTION_AES_256_V3);
         }
         writer.createXmpMetadata();
     }
 
+    private byte[] ownerPasswordForPreview(final String userPassword) {
+        String splitPassword = AccentTool.splitAccents(userPassword);
+
+        if (splitPassword.equals(userPassword)) {
+            return NO_OWNER_PASSWORD;
+        } else {
+            return splitPassword.getBytes(CoreConstants.CHARSET);
+        }
+    }
+
     private void addParagraph(final Document document, final String text, final float size, final BaseFont baseFont, final Color colour) {
         Font font = new Font(baseFont, size, Font.NORMAL, colour);
-        Paragraph paragraph = new Paragraph(PdfFontTool.joinAccents(text), font);
+        Paragraph paragraph = new Paragraph(AccentTool.joinAccents(text), font);
 
         paragraph.setAlignment(Element.ALIGN_CENTER);
 
