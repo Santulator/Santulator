@@ -24,30 +24,28 @@ public class PdfGiverAssignmentWriter implements GiverAssignmentWriter {
 
     private static final String HEADER_IMAGE = "/images/header.png";
 
-    private static final String FONT_ITALIC = "/fonts/LiberationSerif-Italic.ttf";
-
-    private static final String FONT_BOLD_ITALIC = "/fonts/LiberationSerif-BoldItalic.ttf";
-
     private static final float FONT_SIZE_MAIN = 16;
 
     private static final float FONT_SIZE_GIFT_RECEIVER = 20;
 
     private static final float IMAGE_SCALE_PERCENTAGE = 30;
 
+    private static final byte[] NO_OWNER_PASSWORD = {};
+
     private final Image header;
 
     private final String phrase;
 
-    private final BaseFont italic;
+    private final BaseFont phraseFont;
 
-    private final BaseFont boldItalic;
+    private final BaseFont nameFont;
 
     public PdfGiverAssignmentWriter(final I18nBundleProvider provider) {
         try {
             this.header = Image.getInstance(PdfGiverAssignmentWriter.class.getResource(HEADER_IMAGE));
             this.phrase = provider.bundle().getString(KEY_PHRASE);
-            this.italic = loadFont(FONT_ITALIC);
-            this.boldItalic = loadFont(FONT_BOLD_ITALIC);
+            this.phraseFont = PdfFontTool.phraseFont();
+            this.nameFont = PdfFontTool.nameFont();
         } catch (final IOException e) {
             throw new SantaException("Unable to load PDF resources", e);
         }
@@ -63,9 +61,9 @@ public class PdfGiverAssignmentWriter implements GiverAssignmentWriter {
 
             document.open();
             document.add(header);
-            addParagraph(document, assignment.from().name(), FONT_SIZE_MAIN, boldItalic, Color.BLACK);
-            addParagraph(document, phrase, FONT_SIZE_MAIN, italic, Color.BLACK);
-            addParagraph(document, assignment.to().name(), FONT_SIZE_GIFT_RECEIVER, boldItalic, Color.RED);
+            addParagraph(document, assignment.from().name(), FONT_SIZE_MAIN, nameFont, Color.BLACK);
+            addParagraph(document, phrase, FONT_SIZE_MAIN, phraseFont, Color.BLACK);
+            addParagraph(document, assignment.to().name(), FONT_SIZE_GIFT_RECEIVER, nameFont, Color.RED);
         } catch (Exception e) {
             String message = "Unable to create PDF '%s'"
                 .formatted(name);
@@ -74,24 +72,32 @@ public class PdfGiverAssignmentWriter implements GiverAssignmentWriter {
         }
     }
 
-    private static BaseFont loadFont(final String path) throws IOException {
-        return BaseFont.createFont(path, BaseFont.IDENTITY_H, BaseFont.EMBEDDED);
-    }
-
     private void handleMetaData(final OutputStream out, final String password, final Document document) {
         PdfWriter writer = PdfWriter.getInstance(document, out);
 
         if (StringUtils.isNotBlank(password)) {
-            byte[] bytes = password.getBytes(CoreConstants.CHARSET);
+            String userPassword = AccentTool.joinAccents(password);
+            byte[] userBytes = userPassword.getBytes(CoreConstants.CHARSET);
+            byte[] ownerBytes = ownerPasswordForPreview(userPassword);
 
-            writer.setEncryption(bytes, null, PdfWriter.ALLOW_PRINTING, PdfWriter.ENCRYPTION_AES_256_V3);
+            writer.setEncryption(userBytes, ownerBytes, PdfWriter.ALLOW_PRINTING, PdfWriter.ENCRYPTION_AES_256_V3);
         }
         writer.createXmpMetadata();
     }
 
+    private byte[] ownerPasswordForPreview(final String userPassword) {
+        String splitPassword = AccentTool.splitAccents(userPassword);
+
+        if (splitPassword.equals(userPassword)) {
+            return NO_OWNER_PASSWORD;
+        } else {
+            return splitPassword.getBytes(CoreConstants.CHARSET);
+        }
+    }
+
     private void addParagraph(final Document document, final String text, final float size, final BaseFont baseFont, final Color colour) {
         Font font = new Font(baseFont, size, Font.NORMAL, colour);
-        Paragraph paragraph = new Paragraph(text, font);
+        Paragraph paragraph = new Paragraph(AccentTool.joinAccents(text), font);
 
         paragraph.setAlignment(Element.ALIGN_CENTER);
 

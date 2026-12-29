@@ -70,6 +70,13 @@ public class ValidationServiceTest {
     }
 
     @Test
+    public void testUnprintableName() {
+        addParticipant("Łukasz Żak");
+        addParticipant("Li 王");
+        validate("'Li 王' on line 2 can't be printed properly because the PDF files can't show '王'.  Write the name in Latin, Greek or Cyrillic letters, without emoji.");
+    }
+
+    @Test
     public void testDuplicateParticipant() {
         addParticipant("Albert");
         addParticipant("Beryl");

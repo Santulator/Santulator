@@ -11,6 +11,7 @@ import io.github.santulator.matcher.MatchingEngine;
 import io.github.santulator.model.GiverAssignment;
 import io.github.santulator.model.ParticipantRole;
 import io.github.santulator.model.Person;
+import io.github.santulator.writer.PrintableNameTool;
 import jakarta.inject.Singleton;
 
 import java.util.*;
@@ -28,6 +29,7 @@ public class ValidationServiceImpl implements ValidationService {
         ValidationServiceImpl::checkInitialState,
         ValidationServiceImpl::checkParticipantCount,
         ValidationServiceImpl::checkEmptyName,
+        ValidationServiceImpl::checkUnprintableName,
         ValidationServiceImpl::checkDuplicateParticipant,
         ValidationServiceImpl::checkRoleCounts,
         ValidationServiceImpl::checkUnknownExclusion,
@@ -75,6 +77,25 @@ public class ValidationServiceImpl implements ValidationService {
 
     private static boolean isEmptyName(final ParticipantModel participant) {
         return participant.getName().isEmpty();
+    }
+
+    private static ValidationError checkUnprintableName(final List<ParticipantModel> participants) {
+        return participantsStream(participants)
+            .map(ValidationServiceImpl::checkUnprintableName)
+            .filter(Objects::nonNull)
+            .findFirst()
+            .orElse(null);
+    }
+
+    private static ValidationError checkUnprintableName(final ParticipantModel participant) {
+        String name = participant.getName();
+        String unprintable = PrintableNameTool.findUnprintable(name);
+
+        if (unprintable.isEmpty()) {
+            return null;
+        } else {
+            return new ValidationError(VALIDATION_NAME_UNPRINTABLE, name, participant.getRowNumber(), unprintable);
+        }
     }
 
     private static ValidationError checkDuplicateParticipant(final List<ParticipantModel> participants) {

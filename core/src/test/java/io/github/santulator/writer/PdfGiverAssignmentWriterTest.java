@@ -51,6 +51,11 @@ public class PdfGiverAssignmentWriterTest {
         assertEquals(List.of(giver, PHRASE, receiver), readLines(write(giver, receiver, PASSWORD)));
     }
 
+    @Test
+    public void testSeparateAccents() throws Exception {
+        assertEquals(List.of("José", PHRASE, "Dvořák"), readLines(write("Jose\u0301", "Dvor\u030Ca\u0301k", PASSWORD)));
+    }
+
     @ParameterizedTest
     @ValueSource(strings = {PASSWORD, "año"})
     public void testPassword(final String password) throws Exception {
@@ -61,6 +66,22 @@ public class PdfGiverAssignmentWriterTest {
                 () -> assertEquals(PdfWriter.ENCRYPTION_AES_256_V3, reader.getCryptoMode(), "Encryption"),
                 () -> assertThrows(BadPasswordException.class, () -> new PdfReader(pdf), "No password")
             );
+        }
+    }
+
+    @ParameterizedTest(name = "{0} opens with {1}")
+    @CsvSource(delimiter = '|', textBlock = """
+    secret    | secret               | false
+    año       | año                  | false
+    año       | an\u0303o            | true
+    an\u0303o | año                  | false
+    pässwörd  | pa\u0308sswo\u0308rd | true
+    """)
+    public void testPasswordAccents(final String password, final String typed, final boolean isOwner) throws Exception {
+        try (PdfReader reader = open(write(GIVER, RECEIVER, password), typed)) {
+            reader.setModificationAllowedWithoutOwnerPassword(false);
+
+            assertEquals(isOwner, reader.isOpenedWithFullPermissions(), "Full permissions");
         }
     }
 
