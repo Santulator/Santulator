@@ -4,40 +4,83 @@
 
 package io.github.santulator.writer;
 
+import com.lowagie.text.exceptions.BadPasswordException;
+import com.lowagie.text.pdf.PdfReader;
+import com.lowagie.text.pdf.parser.PdfTextExtractor;
+import io.github.santulator.core.CoreConstants;
 import io.github.santulator.core.I18nBundleProvider;
-import io.github.santulator.model.GiverAssignment;
-import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.io.TempDir;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 
-import java.io.OutputStream;
-import java.nio.file.Files;
-import java.nio.file.Path;
+import java.io.ByteArrayOutputStream;
+import java.io.IOException;
+import java.util.List;
 
-import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.*;
 
 public class PdfGiverAssignmentWriterTest {
+    private static final String GIVER = "Albert";
+
+    private static final String RECEIVER = "Beryl";
+
+    private static final String PHRASE = "buy a present for";
+
+    private static final String PASSWORD = "secret";
+
+    private static final String NO_PASSWORD = "";
+
     private final I18nBundleProvider bundleProvider = new TestBundleProvider();
 
     private final GiverAssignmentWriter target = new PdfGiverAssignmentWriter(bundleProvider);
 
-    private Path file;
-
-    @TempDir
-    private Path directory;
-
-    @BeforeEach
-    public void setUp() {
-        file = directory.resolve("test.pdf");
+    @ParameterizedTest
+    @ValueSource(strings = {"Beryl", "José Ñandú", "Zoë Müller", "O’Brien"})
+    public void testText(final String name) throws Exception {
+        assertAll(
+            () -> assertEquals(List.of(name, PHRASE, RECEIVER), readLines(write(name, RECEIVER, PASSWORD)), "Giver"),
+            () -> assertEquals(List.of(GIVER, PHRASE, name), readLines(write(GIVER, name, PASSWORD)), "Receiver")
+        );
     }
 
     @Test
-    public void testWrite() throws Exception {
-        try (OutputStream out = Files.newOutputStream(file)) {
-            GiverAssignment assignment = WriterTestTool.assignment("Albert", "Beryl");
+    public void testPassword() throws Exception {
+        byte[] pdf = write(GIVER, RECEIVER, PASSWORD);
 
-            target.writeGiverAssignment(file.toString(), assignment, out, "secret");
-            assertTrue(Files.size(file) > 0, "Output");
+        try (PdfReader reader = open(pdf)) {
+            assertAll(
+                () -> assertTrue(reader.isEncrypted(), "Encrypted"),
+                () -> assertThrows(BadPasswordException.class, () -> new PdfReader(pdf), "No password")
+            );
         }
+    }
+
+    @Test
+    public void testNoPassword() throws Exception {
+        try (PdfReader reader = new PdfReader(write(GIVER, RECEIVER, NO_PASSWORD))) {
+            assertFalse(reader.isEncrypted(), "Encrypted");
+        }
+    }
+
+    private byte[] write(final String giver, final String receiver, final String password) {
+        ByteArrayOutputStream out = new ByteArrayOutputStream();
+
+        target.writeGiverAssignment("test.pdf", WriterTestTool.assignment(giver, receiver), out, password);
+
+        return out.toByteArray();
+    }
+
+    private List<String> readLines(final byte[] pdf) throws IOException {
+        try (PdfReader reader = open(pdf)) {
+            return new PdfTextExtractor(reader).getTextFromPage(1)
+                .lines()
+                .map(String::strip)
+                .filter(line -> !line.isEmpty())
+                .toList();
+        }
+    }
+
+    private PdfReader open(final byte[] pdf) throws IOException {
+        return new PdfReader(pdf, PASSWORD.getBytes(CoreConstants.CHARSET));
     }
 }
