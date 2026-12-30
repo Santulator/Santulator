@@ -5,7 +5,12 @@
 package io.github.santulator.engine;
 
 import io.github.santulator.core.SantaException;
-import io.github.santulator.model.*;
+import io.github.santulator.model.DrawRequirements;
+import io.github.santulator.model.DrawSelection;
+import io.github.santulator.model.GiverAssignment;
+import io.github.santulator.model.ParticipantRole;
+import io.github.santulator.model.Person;
+import io.github.santulator.model.Restriction;
 import org.junit.jupiter.api.Test;
 
 import java.util.List;

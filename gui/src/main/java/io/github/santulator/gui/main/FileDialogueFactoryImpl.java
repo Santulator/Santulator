@@ -4,7 +4,12 @@
 
 package io.github.santulator.gui.main;
 
-import io.github.santulator.gui.dialogues.*;
+import io.github.santulator.gui.dialogues.DirectoryDialogueImpl;
+import io.github.santulator.gui.dialogues.FileDialogue;
+import io.github.santulator.gui.dialogues.FileDialogueFactory;
+import io.github.santulator.gui.dialogues.FileDialogueImpl;
+import io.github.santulator.gui.dialogues.FileDialogueType;
+import io.github.santulator.gui.dialogues.FileFormatType;
 import io.github.santulator.gui.i18n.I18nManager;
 import io.github.santulator.gui.settings.SettingsManager;
 import jakarta.inject.Inject;
@@ -12,7 +17,10 @@ import jakarta.inject.Singleton;
 import javafx.stage.FileChooser;
 import javafx.stage.Window;
 
-import static io.github.santulator.gui.dialogues.FileDialogueType.*;
+import static io.github.santulator.gui.dialogues.FileDialogueType.IMPORT_SESSION;
+import static io.github.santulator.gui.dialogues.FileDialogueType.OPEN_SESSION;
+import static io.github.santulator.gui.dialogues.FileDialogueType.RUN_DRAW;
+import static io.github.santulator.gui.dialogues.FileDialogueType.SAVE_SESSION;
 import static io.github.santulator.gui.dialogues.FileFormatType.DRAW;
 
 @Singleton

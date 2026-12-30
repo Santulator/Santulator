@@ -8,7 +8,9 @@ import io.github.santulator.core.SantaException;
 import io.github.santulator.model.DrawRequirements;
 import io.github.santulator.model.Person;
 
-import static io.github.santulator.model.ParticipantRole.*;
+import static io.github.santulator.model.ParticipantRole.BOTH;
+import static io.github.santulator.model.ParticipantRole.GIVER;
+import static io.github.santulator.model.ParticipantRole.RECEIVER;
 
 public final class TestRequirementsTool {
     public static final DrawRequirements REQUIREMENTS = new RequirementsBuilder()

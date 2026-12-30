@@ -15,8 +15,13 @@ import org.junit.jupiter.api.Test;
 import java.nio.file.Path;
 import java.util.List;
 
-import static io.github.santulator.test.session.TestSessionStateTool.*;
-import static org.junit.jupiter.api.Assertions.*;
+import static io.github.santulator.test.session.TestSessionStateTool.DRAW_NAME_1;
+import static io.github.santulator.test.session.TestSessionStateTool.PARTICIPANT_COUNT;
+import static io.github.santulator.test.session.TestSessionStateTool.PASSWORD;
+import static io.github.santulator.test.session.TestSessionStateTool.buildFullState;
+import static org.junit.jupiter.api.Assertions.assertAll;
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 public class SessionModelToolTest {
     private final I18nManager i18nManager = new I18nManagerImpl();

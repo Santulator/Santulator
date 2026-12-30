@@ -9,7 +9,12 @@ import io.github.santulator.core.I18nBundleProvider;
 import io.github.santulator.core.SantaException;
 import io.github.santulator.model.GiverAssignment;
 import org.apache.commons.lang3.StringUtils;
-import org.openpdf.text.*;
+import org.openpdf.text.Document;
+import org.openpdf.text.Element;
+import org.openpdf.text.Font;
+import org.openpdf.text.Image;
+import org.openpdf.text.PageSize;
+import org.openpdf.text.Paragraph;
 import org.openpdf.text.pdf.BaseFont;
 import org.openpdf.text.pdf.PdfWriter;
 

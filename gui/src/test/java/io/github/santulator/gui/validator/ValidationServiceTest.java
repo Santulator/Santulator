@@ -16,8 +16,10 @@ import org.junit.jupiter.api.Test;
 import java.util.List;
 import java.util.Optional;
 
-import static io.github.santulator.model.ParticipantRole.*;
-import static org.junit.jupiter.api.Assertions.*;
+import static io.github.santulator.model.ParticipantRole.BOTH;
+import static io.github.santulator.model.ParticipantRole.GIVER;
+import static io.github.santulator.model.ParticipantRole.RECEIVER;
+import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class ValidationServiceTest {
     private final I18nManager i18nManager = new I18nManagerImpl();

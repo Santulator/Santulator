@@ -17,7 +17,13 @@ import org.slf4j.LoggerFactory;
 import java.nio.file.Path;
 import java.util.Optional;
 
-import static io.github.santulator.gui.i18n.I18nKey.*;
+import static io.github.santulator.gui.i18n.I18nKey.ACTION_ABOUT;
+import static io.github.santulator.gui.i18n.I18nKey.ACTION_EXIT;
+import static io.github.santulator.gui.i18n.I18nKey.ACTION_IMPORT;
+import static io.github.santulator.gui.i18n.I18nKey.ACTION_NEW;
+import static io.github.santulator.gui.i18n.I18nKey.ACTION_OPEN;
+import static io.github.santulator.gui.i18n.I18nKey.ACTION_RUN;
+import static io.github.santulator.gui.i18n.I18nKey.ACTION_SAVE;
 
 @Singleton
 public class StatusManagerImpl implements StatusManager {

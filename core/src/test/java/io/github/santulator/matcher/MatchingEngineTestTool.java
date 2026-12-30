@@ -7,7 +7,10 @@ package io.github.santulator.matcher;
 import io.github.santulator.model.GiverAssignment;
 import io.github.santulator.model.Person;
 
-import java.util.*;
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
 
 import static java.util.stream.Collectors.toSet;
 import static org.junit.jupiter.api.Assertions.assertEquals;

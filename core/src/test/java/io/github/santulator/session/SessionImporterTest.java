@@ -11,7 +11,10 @@ import org.junit.jupiter.api.Test;
 
 import java.util.List;
 
-import static io.github.santulator.core.ExcelToolTest.*;
+import static io.github.santulator.core.ExcelToolTest.FILE_EMPTY;
+import static io.github.santulator.core.ExcelToolTest.FILE_TEST;
+import static io.github.santulator.core.ExcelToolTest.FILE_UNREADABLE;
+import static io.github.santulator.core.ExcelToolTest.FILE_ZERO_BYTES;
 import static io.github.santulator.test.core.TestResourceTool.resourcePath;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
@@ -22,8 +25,7 @@ public class SessionImporterTest {
         new ParticipantState("A4", ParticipantRole.BOTH)
     );
 
-    private final
-    SessionImporter target = new SessionImporterImpl();
+    private final SessionImporter target = new SessionImporterImpl();
 
     @Test
     public void testUnreadable() {
