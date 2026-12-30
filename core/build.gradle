@@ -18,7 +18,6 @@ dependencies {
     implementation libs.apache.poi
     implementation libs.apache.poi.ooxml
 
-    testFixturesApi libs.spotbugs.annotations
     testFixturesImplementation platform(libs.junit.bom)
     testFixturesImplementation libs.junit.jupiter
 
