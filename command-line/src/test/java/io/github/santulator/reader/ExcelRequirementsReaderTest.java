@@ -18,7 +18,7 @@ public class ExcelRequirementsReaderTest {
     private final RequirementsReader target = new ExcelRequirementsReader();
 
     @Test
-    public void loadRequirements() throws Exception {
+    public void testLoadRequirements() throws Exception {
         try (InputStream stream = ExcelRequirementsReaderTest.class.getResourceAsStream(SPREADSHEET_XLS)) {
             DrawRequirements requirements = target.read(SPREADSHEET_XLS, stream);
 

@@ -45,7 +45,6 @@ public class ExitRequestHandler {
         }
     }
 
-
     private boolean processCloseRequest(final WindowEvent e) {
         boolean isContinue = guiFileHandler.unsavedChangesCheck();
 

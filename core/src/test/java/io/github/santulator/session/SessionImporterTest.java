@@ -25,8 +25,7 @@ public class SessionImporterTest {
         new ParticipantState("A4", ParticipantRole.BOTH)
     );
 
-    private final
-    SessionImporter target = new SessionImporterImpl();
+    private final SessionImporter target = new SessionImporterImpl();
 
     @Test
     public void testUnreadable() {
