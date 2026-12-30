@@ -15,7 +15,12 @@ import java.nio.file.Path;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
-import static io.github.santulator.gui.i18n.I18nKey.*;
+import static io.github.santulator.gui.i18n.I18nKey.FILE_CANCEL;
+import static io.github.santulator.gui.i18n.I18nKey.FILE_DISCARD;
+import static io.github.santulator.gui.i18n.I18nKey.FILE_MODIFIED;
+import static io.github.santulator.gui.i18n.I18nKey.FILE_SAVE;
+import static io.github.santulator.gui.i18n.I18nKey.FILE_UNSAVED;
+import static io.github.santulator.gui.i18n.I18nKey.MAIN_WINDOW_UNTITLED;
 import static io.github.santulator.gui.view.CssTool.applyCss;
 
 public class UnsavedChangesDialogue {

@@ -14,14 +14,30 @@ import io.github.santulator.model.Person;
 import io.github.santulator.writer.PrintableNameTool;
 import jakarta.inject.Singleton;
 
-import java.util.*;
+import java.util.List;
+import java.util.Map;
+import java.util.Objects;
+import java.util.Optional;
+import java.util.Set;
 import java.util.function.Function;
 import java.util.function.Predicate;
 import java.util.stream.Stream;
 
-import static io.github.santulator.gui.i18n.I18nKey.*;
+import static io.github.santulator.gui.i18n.I18nKey.VALIDATION_COUNT;
+import static io.github.santulator.gui.i18n.I18nKey.VALIDATION_DRAW_IMPOSSIBLE;
+import static io.github.santulator.gui.i18n.I18nKey.VALIDATION_DUPLICATE;
+import static io.github.santulator.gui.i18n.I18nKey.VALIDATION_EXCLUSION_REPEAT;
+import static io.github.santulator.gui.i18n.I18nKey.VALIDATION_EXCLUSION_SELF;
+import static io.github.santulator.gui.i18n.I18nKey.VALIDATION_EXCLUSION_UNKNOWN;
+import static io.github.santulator.gui.i18n.I18nKey.VALIDATION_MORE_GIVERS;
+import static io.github.santulator.gui.i18n.I18nKey.VALIDATION_MORE_RECEIVERS;
+import static io.github.santulator.gui.i18n.I18nKey.VALIDATION_NAME;
+import static io.github.santulator.gui.i18n.I18nKey.VALIDATION_NAME_UNPRINTABLE;
 import static java.util.function.Function.identity;
-import static java.util.stream.Collectors.*;
+import static java.util.stream.Collectors.counting;
+import static java.util.stream.Collectors.groupingBy;
+import static java.util.stream.Collectors.toMap;
+import static java.util.stream.Collectors.toUnmodifiableSet;
 
 @Singleton
 public class ValidationServiceImpl implements ValidationService {

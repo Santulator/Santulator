@@ -5,7 +5,11 @@
 package io.github.santulator.gui.controller;
 
 import io.github.santulator.gui.common.GuiTaskHandler;
-import io.github.santulator.gui.dialogues.*;
+import io.github.santulator.gui.dialogues.DialogueTool;
+import io.github.santulator.gui.dialogues.FileDialogue;
+import io.github.santulator.gui.dialogues.FileDialogueFactory;
+import io.github.santulator.gui.dialogues.FileDialogueType;
+import io.github.santulator.gui.dialogues.UnsavedChangesDialogue;
 import io.github.santulator.gui.model.MainModel;
 import io.github.santulator.gui.model.SessionModel;
 import io.github.santulator.gui.services.SessionModelTool;

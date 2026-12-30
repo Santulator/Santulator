@@ -13,7 +13,14 @@ import org.slf4j.LoggerFactory;
 
 import java.nio.file.Path;
 
-import static io.github.santulator.gui.i18n.I18nKey.*;
+import static io.github.santulator.gui.i18n.I18nKey.ERROR_RESULTS_SAVE_DETAILS;
+import static io.github.santulator.gui.i18n.I18nKey.ERROR_RESULTS_SAVE_TITLE;
+import static io.github.santulator.gui.i18n.I18nKey.ERROR_SESSION_IMPORT_DETAILS;
+import static io.github.santulator.gui.i18n.I18nKey.ERROR_SESSION_IMPORT_TITLE;
+import static io.github.santulator.gui.i18n.I18nKey.ERROR_SESSION_OPEN_DETAILS;
+import static io.github.santulator.gui.i18n.I18nKey.ERROR_SESSION_OPEN_TITLE;
+import static io.github.santulator.gui.i18n.I18nKey.ERROR_SESSION_SAVE_DETAILS;
+import static io.github.santulator.gui.i18n.I18nKey.ERROR_SESSION_SAVE_TITLE;
 
 @Singleton
 public final class DialogueTool {

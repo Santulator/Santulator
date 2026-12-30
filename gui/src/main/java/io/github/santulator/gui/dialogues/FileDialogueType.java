@@ -6,7 +6,10 @@ package io.github.santulator.gui.dialogues;
 
 import io.github.santulator.gui.i18n.I18nKey;
 
-import static io.github.santulator.gui.i18n.I18nKey.*;
+import static io.github.santulator.gui.i18n.I18nKey.FILE_IMPORT;
+import static io.github.santulator.gui.i18n.I18nKey.FILE_OPEN;
+import static io.github.santulator.gui.i18n.I18nKey.FILE_RUN;
+import static io.github.santulator.gui.i18n.I18nKey.FILE_SAVE;
 
 public enum FileDialogueType {
     OPEN_SESSION(FILE_OPEN),

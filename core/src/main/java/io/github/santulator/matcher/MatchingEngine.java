@@ -7,7 +7,11 @@ package io.github.santulator.matcher;
 import io.github.santulator.model.GiverAssignment;
 import io.github.santulator.model.Person;
 
-import java.util.*;
+import java.util.ArrayDeque;
+import java.util.Deque;
+import java.util.List;
+import java.util.Optional;
+import java.util.Set;
 
 public class MatchingEngine {
     private final List<Person> givers;

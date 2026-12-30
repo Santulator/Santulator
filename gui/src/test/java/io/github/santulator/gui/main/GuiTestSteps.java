@@ -21,8 +21,15 @@ import java.util.Comparator;
 import java.util.Set;
 
 import static io.github.santulator.gui.main.GuiWaitTool.waitUntil;
-import static io.github.santulator.gui.view.ParticipantCell.*;
-import static io.github.santulator.test.session.TestSessionStateTool.*;
+import static io.github.santulator.gui.view.ParticipantCell.CLASS_BUTTON_ACTION;
+import static io.github.santulator.gui.view.ParticipantCell.CLASS_CHOICE_ROLE;
+import static io.github.santulator.gui.view.ParticipantCell.CLASS_FIELD_EXCLUSIONS;
+import static io.github.santulator.gui.view.ParticipantCell.CLASS_FIELD_NAME;
+import static io.github.santulator.gui.view.ParticipantCell.CLASS_PARTICIPANT_CELL;
+import static io.github.santulator.test.session.TestSessionStateTool.DRAW_NAME_1;
+import static io.github.santulator.test.session.TestSessionStateTool.DRAW_NAME_2;
+import static io.github.santulator.test.session.TestSessionStateTool.PASSWORD;
+import static io.github.santulator.test.session.TestSessionStateTool.buildSimpleState;
 import static org.testfx.api.FxAssert.verifyThat;
 import static org.testfx.matcher.control.ListViewMatchers.hasItems;
 import static org.testfx.util.NodeQueryUtils.hasText;
