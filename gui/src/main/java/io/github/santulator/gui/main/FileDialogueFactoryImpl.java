@@ -21,7 +21,6 @@ import static io.github.santulator.gui.dialogues.FileDialogueType.IMPORT_SESSION
 import static io.github.santulator.gui.dialogues.FileDialogueType.OPEN_SESSION;
 import static io.github.santulator.gui.dialogues.FileDialogueType.RUN_DRAW;
 import static io.github.santulator.gui.dialogues.FileDialogueType.SAVE_SESSION;
-import static io.github.santulator.gui.dialogues.FileFormatType.DRAW;
 
 @Singleton
 public class FileDialogueFactoryImpl implements FileDialogueFactory {
@@ -62,6 +61,6 @@ public class FileDialogueFactoryImpl implements FileDialogueFactory {
 
     private FileDialogue createRunDrawDialogue(final Window window) {
         return new DirectoryDialogueImpl(
-            i18nManager, RUN_DRAW, DRAW, window, settingsManager, SettingsManager::getDrawPath, SettingsManager::setDrawPath);
+            i18nManager, RUN_DRAW, window, settingsManager, SettingsManager::getDrawPath, SettingsManager::setDrawPath);
     }
 }

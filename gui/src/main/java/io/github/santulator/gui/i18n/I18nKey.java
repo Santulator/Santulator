@@ -44,7 +44,6 @@ public enum I18nKey {
     FILE_CANCEL("file.cancel"),
     FILE_RUN("file.run"),
     FILE_TYPE_SESSION("file.type.session"),
-    FILE_TYPE_DRAW("file.type.draw"),
     FILE_TYPE_SPREADSHEET("file.type.spreadsheet"),
     FILE_MODIFIED("file.modified"),
     FILE_UNSAVED("file.unsaved"),

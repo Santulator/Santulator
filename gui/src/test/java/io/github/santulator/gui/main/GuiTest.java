@@ -37,6 +37,7 @@ import org.testfx.api.FxRobot;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.Optional;
 import java.util.Set;
 import java.util.concurrent.TimeUnit;
 import java.util.stream.Stream;
@@ -129,8 +130,7 @@ public class GuiTest implements GuiTestValidator {
     @Override
     public void setUpFileDialogue(final FileDialogueType dialogueType, final Path file) {
         when(fileDialogueFactory.create(eq(dialogueType), any(Stage.class))).thenReturn(fileDialogue);
-        when(fileDialogue.isFileSelected()).thenReturn(true);
-        when(fileDialogue.getSelectedFile()).thenReturn(file);
+        when(fileDialogue.chooseFile()).thenReturn(Optional.of(file));
     }
 
     @Test

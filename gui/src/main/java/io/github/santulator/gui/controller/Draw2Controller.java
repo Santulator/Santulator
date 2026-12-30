@@ -6,7 +6,6 @@ package io.github.santulator.gui.controller;
 
 import io.github.santulator.core.ThreadPoolTool;
 import io.github.santulator.gui.dialogues.DialogueTool;
-import io.github.santulator.gui.dialogues.FileDialogue;
 import io.github.santulator.gui.dialogues.FileDialogueFactory;
 import io.github.santulator.gui.dialogues.FileDialogueType;
 import io.github.santulator.gui.i18n.I18nKey;
@@ -27,6 +26,7 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 
 import java.nio.file.Path;
+import java.util.Optional;
 import java.util.function.Supplier;
 
 import static io.github.santulator.session.FileNameTool.filename;
@@ -89,13 +89,14 @@ public class Draw2Controller implements DrawController {
     }
 
     private void processSaveResults() {
-        Path directory = chooseDirectory();
+        chooseDirectory()
+            .ifPresent(this::processSaveResults);
+    }
 
-        if (directory != null) {
-            statusManager.performAction(directory);
-            LOG.info("Running draw in directory '{}'", directory);
-            threadPoolTool.guiThreadPool().submit(() -> saveResults(directory));
-        }
+    private void processSaveResults(final Path directory) {
+        statusManager.performAction(directory);
+        LOG.info("Running draw in directory '{}'", directory);
+        threadPoolTool.guiThreadPool().submit(() -> saveResults(directory));
     }
 
     private void saveResults(final Path directory) {
@@ -113,16 +114,11 @@ public class Draw2Controller implements DrawController {
         }
     }
 
-    private Path chooseDirectory() {
+    private Optional<Path> chooseDirectory() {
         Window window = windowSupplier.get();
-        FileDialogue dialogue = fileDialogueFactory.create(FileDialogueType.RUN_DRAW, window);
 
-        dialogue.showChooser();
-        if (dialogue.isFileSelected()) {
-            return dialogue.getSelectedFile();
-        } else {
-            return null;
-        }
+        return fileDialogueFactory.create(FileDialogueType.RUN_DRAW, window)
+            .chooseFile();
     }
 
     private void markResultsSaved(final Path directory) {

@@ -6,6 +6,7 @@ package io.github.santulator.gui.dialogues;
 
 import io.github.santulator.gui.i18n.I18nKey;
 import io.github.santulator.gui.i18n.I18nManager;
+import io.github.santulator.session.FileNameTool;
 import jakarta.inject.Inject;
 import jakarta.inject.Singleton;
 import org.slf4j.Logger;
@@ -21,6 +22,7 @@ import static io.github.santulator.gui.i18n.I18nKey.ERROR_SESSION_OPEN_DETAILS;
 import static io.github.santulator.gui.i18n.I18nKey.ERROR_SESSION_OPEN_TITLE;
 import static io.github.santulator.gui.i18n.I18nKey.ERROR_SESSION_SAVE_DETAILS;
 import static io.github.santulator.gui.i18n.I18nKey.ERROR_SESSION_SAVE_TITLE;
+import static io.github.santulator.gui.i18n.I18nKey.MAIN_WINDOW_UNTITLED;
 
 @Singleton
 public final class DialogueTool {
@@ -60,6 +62,10 @@ public final class DialogueTool {
     }
 
     public UnsavedChangesDialogue unsavedChangesDialogue(final Path file) {
-        return new UnsavedChangesDialogue(file, i18nManager);
+        return new UnsavedChangesDialogue(FileNameTool.filename(file), i18nManager);
+    }
+
+    public UnsavedChangesDialogue untitledUnsavedChangesDialogue() {
+        return new UnsavedChangesDialogue(i18nManager.text(MAIN_WINDOW_UNTITLED), i18nManager);
     }
 }

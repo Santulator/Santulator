@@ -31,7 +31,7 @@ public class SettingsManagerImpl extends BaseSettingsManager<SantulatorSettings>
 
     @Override
     public void setSessionsPath(final Path path) {
-        setPath(SantulatorSettings::setSessionsPath, path);
+        setValue(SantulatorSettings::setSessionsPath, path);
     }
 
     @Override
@@ -41,7 +41,7 @@ public class SettingsManagerImpl extends BaseSettingsManager<SantulatorSettings>
 
     @Override
     public void setImportPath(final Path path) {
-        setPath(SantulatorSettings::setImportPath, path);
+        setValue(SantulatorSettings::setImportPath, path);
     }
 
     @Override
@@ -51,7 +51,7 @@ public class SettingsManagerImpl extends BaseSettingsManager<SantulatorSettings>
 
     @Override
     public void setDrawPath(final Path path) {
-        setPath(SantulatorSettings::setDrawPath, path);
+        setValue(SantulatorSettings::setDrawPath, path);
     }
 
     @Override
@@ -80,20 +80,12 @@ public class SettingsManagerImpl extends BaseSettingsManager<SantulatorSettings>
     }
 
     private Path getPath(final Function<SantulatorSettings, Path> getter) {
-        SantulatorSettings settings = readSettings();
-        Path path = getter.apply(settings);
+        Path path = getValue(getter);
 
         if (path != null && Files.isDirectory(path)) {
             return path;
+        } else {
+            return Path.of(System.getProperty("user.home"));
         }
-
-        return Path.of(System.getProperty("user.home"));
-    }
-
-    private void setPath(final BiConsumer<SantulatorSettings, Path> setter, final Path path) {
-        SantulatorSettings settings = readSettings();
-
-        setter.accept(settings, path);
-        writeSettings(settings);
     }
 }

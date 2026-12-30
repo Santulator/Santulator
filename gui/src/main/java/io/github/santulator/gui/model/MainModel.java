@@ -10,6 +10,7 @@ import javafx.beans.property.SimpleObjectProperty;
 import javafx.beans.property.SimpleStringProperty;
 
 import java.nio.file.Path;
+import java.util.Optional;
 
 @Singleton
 public class MainModel {
@@ -73,12 +74,8 @@ public class MainModel {
         this.sessionFile.set(sessionFile);
     }
 
-    public boolean hasSessionFile() {
-        return sessionFile.getValue() != null;
-    }
-
-    public Path getSessionFile() {
-        return sessionFile.get();
+    public Optional<Path> getSessionFile() {
+        return Optional.ofNullable(sessionFile.get());
     }
 
     public SessionModel getSessionModel() {

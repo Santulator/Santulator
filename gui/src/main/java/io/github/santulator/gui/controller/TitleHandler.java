@@ -47,9 +47,8 @@ public class TitleHandler {
             title.append(i18nManager.text(I18nKey.MAIN_WINDOW_UNTITLED));
         }
 
-        if (model.hasSessionFile()) {
-            title.append(" (").append(model.getSessionFile().getFileName()).append(')');
-        }
+        model.getSessionFile()
+            .ifPresent(f -> title.append(" (").append(f.getFileName()).append(')'));
 
         if (!model.isChangesSaved()) {
             title.append(" - ").append(i18nManager.text(I18nKey.MAIN_WINDOW_UNSAVED));
