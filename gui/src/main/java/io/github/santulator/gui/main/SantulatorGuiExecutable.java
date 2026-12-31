@@ -21,7 +21,7 @@ import static io.github.santulator.gui.main.ExecutableLogTool.logShutdown;
 import static io.github.santulator.gui.main.ExecutableLogTool.logStartup;
 import static io.github.santulator.gui.main.ExecutableLogTool.logSystemDetails;
 
-public class SantulatorGuiExecutable extends Application {
+public final class SantulatorGuiExecutable extends Application {
     private static final long STARTUP_NANOS = System.nanoTime();
 
     private static Collection<Module> modules;
@@ -61,7 +61,7 @@ public class SantulatorGuiExecutable extends Application {
         SLF4JBridgeHandler.install();
     }
 
-    protected static void runApp(final String[] args, final Consumer<String[]> launcher, final Module... modules) {
+    static void runApp(final String[] args, final Consumer<String[]> launcher, final Module... modules) {
         logStartup();
         try {
             logSystemDetails();

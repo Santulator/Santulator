@@ -22,7 +22,8 @@ import java.awt.Color;
 import java.io.IOException;
 import java.io.OutputStream;
 
-public class PdfGiverAssignmentWriter implements GiverAssignmentWriter {
+@SuppressWarnings("PMD.LooseCoupling") // OpenPDF has no interface for Paragraph
+public final class PdfGiverAssignmentWriter implements GiverAssignmentWriter {
     public static final String FORMAT_SUFFIX = ".pdf";
 
     private static final String KEY_PHRASE = "results.phrase";

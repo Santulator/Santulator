@@ -16,31 +16,31 @@ public class ProgressStateTest {
     @Test
     public void testEmpty() {
         target = new ProgressState();
-        assertFalse(target.isComplete());
+        validateIncomplete();
 
         validateIncrement(100, 0, 0);
 
         validateNoIncrement(100, 0);
-        assertTrue(target.isComplete());
+        validateComplete();
     }
 
     @Test
     public void testPointAtStart() {
         target = new ProgressState(new ProgressPoint(0, 1));
-        assertFalse(target.isComplete());
+        validateIncomplete();
 
         validateNoIncrement(0, 0);
 
         validateIncrement(100, 0, 1);
 
         validateNoIncrement(100, 1);
-        assertTrue(target.isComplete());
+        validateComplete();
     }
 
     @Test
     public void testPointAtStartEnd() {
         target = new ProgressState(new ProgressPoint(100, 1));
-        assertFalse(target.isComplete());
+        validateIncomplete();
 
         validateIncrement(99, 0, 0);
         validateNoIncrement(99, 0);
@@ -48,7 +48,7 @@ public class ProgressStateTest {
         validateIncrement(1, 99, 1);
 
         validateNoIncrement(100, 1);
-        assertTrue(target.isComplete());
+        validateComplete();
     }
 
     @Test
@@ -57,7 +57,7 @@ public class ProgressStateTest {
             new ProgressPoint(10, 1),
             new ProgressPoint(20, 2),
             new ProgressPoint(30, 3));
-        assertFalse(target.isComplete());
+        validateIncomplete();
 
         validateIncrement(9, 0, 0);
         validateNoIncrement(9, 0);
@@ -71,6 +71,14 @@ public class ProgressStateTest {
         validateIncrement(71, 29, 3);
 
         validateNoIncrement(100, 0);
+        validateComplete();
+    }
+
+    private void validateIncomplete() {
+        assertFalse(target.isComplete());
+    }
+
+    private void validateComplete() {
         assertTrue(target.isComplete());
     }
 

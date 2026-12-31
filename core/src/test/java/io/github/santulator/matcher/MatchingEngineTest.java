@@ -21,7 +21,7 @@ public class MatchingEngineTest {
         tool.setParticipants();
         tool.setRestrictions(new PairSetTool());
         tool.addExpectation(new PairSetTool());
-        tool.performValidation();
+        tool.validate();
     }
 
     @Test
@@ -29,7 +29,7 @@ public class MatchingEngineTest {
         tool.setParticipants(A, B);
         tool.setRestrictions(new PairSetTool());
         tool.addExpectation(new PairSetTool().add(A, B).add(B, A));
-        tool.performValidation();
+        tool.validate();
     }
 
     @Test
@@ -37,7 +37,7 @@ public class MatchingEngineTest {
         tool.setParticipants(A, B);
         tool.setRestrictions(new PairSetTool().add(A, B));
         tool.setEmptyExpectations();
-        tool.performValidation();
+        tool.validate();
     }
 
     @Test
@@ -46,7 +46,7 @@ public class MatchingEngineTest {
         tool.setRestrictions(new PairSetTool());
         tool.addExpectation(new PairSetTool().add(A, B).add(B, C).add(C, A));
         tool.addExpectation(new PairSetTool().add(A, C).add(B, A).add(C, B));
-        tool.performValidation();
+        tool.validate();
     }
 
     @Test
@@ -54,6 +54,6 @@ public class MatchingEngineTest {
         tool.setParticipants(A, B, C);
         tool.setRestrictions(new PairSetTool().add(A, C));
         tool.addExpectation(new PairSetTool().add(A, B).add(B, C).add(C, A));
-        tool.performValidation();
+        tool.validate();
     }
 }

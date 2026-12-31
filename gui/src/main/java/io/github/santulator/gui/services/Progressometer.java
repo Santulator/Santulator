@@ -12,7 +12,6 @@ import javafx.beans.property.DoubleProperty;
 import javafx.beans.property.SimpleBooleanProperty;
 import javafx.beans.property.SimpleDoubleProperty;
 
-import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -42,11 +41,13 @@ public class Progressometer {
     }
 
     public void start(final int size) {
-        ScheduledExecutorService executor = threadPoolTool.guiThreadPool();
         int betweenTicks = PROGRESS_WAIT / PROGRESS_TICKS;
         ProgressState state = new ProgressState(sequencer.sequence(size));
 
-        future.set(executor.scheduleAtFixedRate(() -> executeTick(state), betweenTicks, betweenTicks, TimeUnit.MILLISECONDS));
+        ScheduledFuture<?> task = threadPoolTool.guiThreadPool()
+            .scheduleAtFixedRate(() -> executeTick(state), betweenTicks, betweenTicks, TimeUnit.MILLISECONDS);
+
+        future.set(task);
     }
 
     public void completeTask() {

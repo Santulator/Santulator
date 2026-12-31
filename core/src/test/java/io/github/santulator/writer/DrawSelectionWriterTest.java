@@ -11,6 +11,7 @@ import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
+import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.List;
@@ -60,7 +61,7 @@ public class DrawSelectionWriterTest {
         return new DrawSelection(givers);
     }
 
-    private void validateFile(final String person) throws Exception {
+    private void validateFile(final String person) throws IOException {
         String name = person + PdfGiverAssignmentWriter.FORMAT_SUFFIX;
         Path file = selectionDirectory.resolve(name);
         long size = Files.size(file);
