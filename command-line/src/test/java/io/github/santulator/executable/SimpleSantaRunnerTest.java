@@ -30,6 +30,7 @@ import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
+@SuppressWarnings("PMD.UnitTestContainsTooManyAsserts") // The assertions check one failed run
 public class SimpleSantaRunnerTest {
     private static final String PASSWORD = "christmas";
 

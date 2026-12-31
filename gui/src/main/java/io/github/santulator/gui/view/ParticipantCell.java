@@ -20,7 +20,7 @@ import java.util.function.Consumer;
 
 import static io.github.santulator.gui.view.IconTool.icon;
 
-public class ParticipantCell extends ListCell<ParticipantModel> {
+public final class ParticipantCell extends ListCell<ParticipantModel> {
     public static final String CLASS_PARTICIPANT_CELL = "participantCell";
 
     public static final String CLASS_FIELD_NAME = "fieldParticipantName";
@@ -47,8 +47,6 @@ public class ParticipantCell extends ListCell<ParticipantModel> {
 
     private final ParticipantSelectionTool tool;
 
-    private ParticipantModel lastItem;
-
     private Integer rowNumber;
 
     public ParticipantCell(final I18nManager i18nManager, final Consumer<ParticipantModel> actionButtonHandler, final Consumer<ParticipantModel> enterPressHandler,
@@ -59,21 +57,21 @@ public class ParticipantCell extends ListCell<ParticipantModel> {
 
         applyStyle(this, CLASS_PARTICIPANT_CELL);
         applyStyle(fieldName, CLASS_FIELD_NAME);
-        fieldName.textProperty().addListener((_, _, v) -> lastItem.setName(v));
-        fieldName.setOnAction(_ -> enterPressHandler.accept(lastItem));
+        fieldName.textProperty().addListener((_, _, v) -> getItem().setName(v));
+        fieldName.setOnAction(_ -> enterPressHandler.accept(getItem()));
         fieldName.setLeft(icon(FontAwesome.Glyph.USER));
 
         applyStyle(labelRowNumber, CLASS_LABEL_ROW_NUMBER);
 
         applyStyle(choiceRole, CLASS_CHOICE_ROLE);
-        choiceRole.setOnAction(_ -> lastItem.setRole(choiceRole.getValue()));
+        choiceRole.setOnAction(_ -> getItem().setRole(choiceRole.getValue()));
         choiceRole.setCellFactory(_ -> new RoleCell(i18nManager, true));
         choiceRole.setButtonCell(new RoleCell(i18nManager, false));
 
         applyStyle(buttonAction, CLASS_BUTTON_ACTION);
-        buttonAction.setOnAction(_ -> actionButtonHandler.accept(lastItem));
+        buttonAction.setOnAction(_ -> actionButtonHandler.accept(getItem()));
 
-        exclusionFields = new ExclusionFields(() -> enterPressHandler.accept(lastItem));
+        exclusionFields = new ExclusionFields(() -> enterPressHandler.accept(getItem()));
         lineBox = new HBox(labelRowNumber, buttonAction, fieldName, choiceRole, exclusionFields.getBox());
     }
 
@@ -87,9 +85,7 @@ public class ParticipantCell extends ListCell<ParticipantModel> {
         setText(null);
         if (isEmpty || item == null) {
             setGraphic(null);
-            lastItem = null;
         } else {
-            lastItem = item;
             setGraphic(lineBox);
 
             boolean isPlaceholder = item.isPlaceholder();

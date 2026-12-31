@@ -14,11 +14,8 @@ import org.slf4j.LoggerFactory;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
-import java.util.stream.IntStream;
 
 public class DrawOutputTool {
-    private static final boolean REVEAL_NUMBERS = false;
-
     private static final Logger LOG = LoggerFactory.getLogger(DrawOutputTool.class);
 
     private final List<Person> participants = new ArrayList<>();
@@ -26,21 +23,6 @@ public class DrawOutputTool {
     public DrawOutputTool(final DrawRequirements requirements) {
         participants.addAll(requirements.participants());
         Collections.shuffle(participants);
-        if (REVEAL_NUMBERS) {
-            revealNumbers();
-        }
-    }
-
-    private void revealNumbers() {
-        IntStream.range(0, participants.size())
-            .forEach(this::revealNumber);
-    }
-
-    private void revealNumber(final int i) {
-        Person participant = participants.get(i);
-        int displayNumber = i + 1;
-
-        LOG.info("{} = {}", displayNumber, participant.name());
     }
 
     public void showSelection(final DrawSelection selection) {

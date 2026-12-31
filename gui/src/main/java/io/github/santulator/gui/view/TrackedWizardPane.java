@@ -9,7 +9,7 @@ import javafx.scene.control.Label;
 import org.controlsfx.dialog.Wizard;
 import org.controlsfx.dialog.WizardPane;
 
-public class TrackedWizardPane extends WizardPane {
+public final class TrackedWizardPane extends WizardPane {
     private final Runnable onEnterCallback;
 
     public TrackedWizardPane(final Node content, final Runnable onEnterCallback) {

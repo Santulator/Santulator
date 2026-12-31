@@ -10,6 +10,7 @@ import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
+import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Optional;
@@ -109,7 +110,7 @@ public class SettingsManagerTest {
         assertEquals(home, path, "Default path");
     }
 
-    private void validateUpdatePath(final Supplier<Path> getter, final Consumer<Path> setter) throws Exception {
+    private void validateUpdatePath(final Supplier<Path> getter, final Consumer<Path> setter) throws IOException {
         Files.createDirectories(dummyPath);
         validate(getter, setter, dummyPath);
     }

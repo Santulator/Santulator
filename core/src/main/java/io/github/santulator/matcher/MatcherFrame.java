@@ -9,6 +9,7 @@ import io.github.santulator.model.Person;
 
 import java.util.OptionalInt;
 
+@SuppressWarnings("PMD.NullAssignment") // Null means that the frame has no match
 public class MatcherFrame {
     private final MatcherContext context;
 

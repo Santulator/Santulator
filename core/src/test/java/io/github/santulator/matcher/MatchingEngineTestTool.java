@@ -39,7 +39,7 @@ public class MatchingEngineTestTool {
         expectations.add(Optional.of(expectation.toSet()));
     }
 
-    public void performValidation() {
+    public void validate() {
         List<List<Person>> permutations = generatePermutations();
         Set<Optional<Set<GiverAssignment>>> matches = permutations.stream()
             .map(list -> matchSet(participants, list, restrictions))
