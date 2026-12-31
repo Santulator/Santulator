@@ -39,17 +39,15 @@ public class FileDialogueImplTest {
     @Mock
     private Window window;
 
-    private Path file;
-
     @BeforeEach
     public void setUp() {
-        file = directory.resolve("words.xlsx");
         when(settingsManager.getImportPath()).thenReturn(directory);
     }
 
     @Test
     public void testFileChosen() {
-        Optional<Path> actual = chooseFile((chooser, _) -> chooseSpreadsheet(chooser));
+        Path file = directory.resolve("participants.xlsx");
+        Optional<Path> actual = chooseFile((_, _) -> file.toFile());
 
         assertAll(
             () -> assertEquals(Optional.of(file), actual, "Chosen file"),
@@ -72,11 +70,5 @@ public class FileDialogueImplTest {
             i18nManager, IMPORT_SESSION, window, settingsManager, TYPES_IMPORTS, openFunction, SettingsManager::getImportPath, SettingsManager::setImportPath);
 
         return target.chooseFile();
-    }
-
-    private File chooseSpreadsheet(final FileChooser chooser) {
-        chooser.setSelectedExtensionFilter(chooser.getExtensionFilters().getLast());
-
-        return file.toFile();
     }
 }
