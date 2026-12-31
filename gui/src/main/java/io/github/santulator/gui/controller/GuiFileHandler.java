@@ -6,7 +6,6 @@ package io.github.santulator.gui.controller;
 
 import io.github.santulator.gui.common.GuiTaskHandler;
 import io.github.santulator.gui.dialogues.DialogueTool;
-import io.github.santulator.gui.dialogues.FileDialogue;
 import io.github.santulator.gui.dialogues.FileDialogueFactory;
 import io.github.santulator.gui.dialogues.FileDialogueType;
 import io.github.santulator.gui.dialogues.UnsavedChangesDialogue;
@@ -28,6 +27,7 @@ import org.slf4j.LoggerFactory;
 
 import java.nio.file.Path;
 import java.util.List;
+import java.util.Optional;
 
 @Singleton
 public class GuiFileHandler {
@@ -85,27 +85,22 @@ public class GuiFileHandler {
     }
 
     private void processOpenSession() {
-        Path file = checkUnsavedChangesAndChooseFile(FileDialogueType.OPEN_SESSION);
-
-        processOpenSession(file);
+        checkUnsavedChangesAndChooseFile(FileDialogueType.OPEN_SESSION)
+            .ifPresentOrElse(this::processOpenSession, statusManager::completeAction);
     }
 
     private void processOpenSession(final Path file) {
-        if (file == null) {
-            statusManager.completeAction();
-        } else {
-            statusManager.performAction(file);
-            LOG.info("Opening session file '{}'", file);
+        statusManager.performAction(file);
+        LOG.info("Opening session file '{}'", file);
 
-            GuiTask<SessionModel> task = new GuiTask<>(
-                guiTaskHandler,
-                statusManager,
-                () -> readSession(file),
-                this::finishOpen,
-                e -> dialogueTool.errorOnOpen(file, e));
+        GuiTask<SessionModel> task = new GuiTask<>(
+            guiTaskHandler,
+            statusManager,
+            () -> readSession(file),
+            this::finishOpen,
+            e -> dialogueTool.errorOnOpen(file, e));
 
-            guiTaskHandler.executeInBackground(task);
-        }
+        guiTaskHandler.executeInBackground(task);
     }
 
     private SessionModel readSession(final Path file) {
@@ -126,27 +121,22 @@ public class GuiFileHandler {
     }
 
     private void processImportSession() {
-        Path file = checkUnsavedChangesAndChooseFile(FileDialogueType.IMPORT_SESSION);
-
-        processImportSession(file);
+        checkUnsavedChangesAndChooseFile(FileDialogueType.IMPORT_SESSION)
+            .ifPresentOrElse(this::processImportSession, statusManager::completeAction);
     }
 
     private void processImportSession(final Path file) {
-        if (file == null) {
-            statusManager.completeAction();
-        } else {
-            statusManager.performAction(file);
-            LOG.info("Importing session from file '{}'", file);
+        statusManager.performAction(file);
+        LOG.info("Importing session from file '{}'", file);
 
-            GuiTask<SessionModel> task = new GuiTask<>(
-                guiTaskHandler,
-                statusManager,
-                () -> importSession(file),
-                this::finishOpen,
-                e -> dialogueTool.errorOnImportSession(file, e));
+        GuiTask<SessionModel> task = new GuiTask<>(
+            guiTaskHandler,
+            statusManager,
+            () -> importSession(file),
+            this::finishOpen,
+            e -> dialogueTool.errorOnImportSession(file, e));
 
-            guiTaskHandler.executeInBackground(task);
-        }
+        guiTaskHandler.executeInBackground(task);
     }
 
     private SessionModel importSession(final Path file) {
@@ -180,12 +170,13 @@ public class GuiFileHandler {
     }
 
     public void handleSave() {
-        if (model.hasSessionFile()) {
-            if (statusManager.beginSaveSession()) {
-                guiTaskHandler.pauseThenExecuteOnGuiThread(this::processSave);
-            }
-        } else {
-            handleSaveAs();
+        model.getSessionFile()
+            .ifPresentOrElse(this::handleSave, this::handleSaveAs);
+    }
+
+    private void handleSave(final Path file) {
+        if (statusManager.beginSaveSession()) {
+            guiTaskHandler.pauseThenExecuteOnGuiThread(() -> processSave(file));
         }
     }
 
@@ -196,20 +187,16 @@ public class GuiFileHandler {
     }
 
     private void processSaveAs() {
-        Path file = chooseFile(FileDialogueType.SAVE_SESSION);
-
-        if (file == null) {
-            statusManager.completeAction();
-        } else {
-            file = FileNameTool.ensureSessionFileHasSuffix(file);
-            model.setSessionFile(file);
-            processSave();
-        }
+        chooseSaveFile()
+            .ifPresentOrElse(this::processSaveAs, statusManager::completeAction);
     }
 
-    private void processSave() {
-        Path file = model.getSessionFile();
+    private void processSaveAs(final Path file) {
+        model.setSessionFile(file);
+        processSave(file);
+    }
 
+    private void processSave(final Path file) {
         statusManager.performAction(file);
         LOG.info("Saving file '{}'", file);
 
@@ -231,34 +218,33 @@ public class GuiFileHandler {
         return true;
     }
 
-    private Path checkUnsavedChangesAndChooseFile(final FileDialogueType type) {
+    private Optional<Path> checkUnsavedChangesAndChooseFile(final FileDialogueType type) {
         if (unsavedChangesCheck()) {
             return chooseFile(type);
         } else {
-            return null;
+            return Optional.empty();
         }
     }
 
-    private Path chooseFile(final FileDialogueType type) {
-        FileDialogue dialogue = fileDialogueFactory.create(type, stage);
+    private Optional<Path> chooseSaveFile() {
+        return chooseFile(FileDialogueType.SAVE_SESSION)
+            .map(FileNameTool::ensureSessionFileHasSuffix);
+    }
 
-        dialogue.showChooser();
-        if (dialogue.isFileSelected()) {
-            return dialogue.getSelectedFile();
-        } else {
-            return null;
-        }
+    private Optional<Path> chooseFile(final FileDialogueType type) {
+        return fileDialogueFactory.create(type, stage)
+            .chooseFile();
     }
 
     public boolean unsavedChangesCheck() {
         if (model.isChangesSaved()) {
             return true;
         } else {
-            UnsavedChangesDialogue dialogue = dialogueTool.unsavedChangesDialogue(model.getSessionFile());
+            UnsavedChangesDialogue dialogue = model.getSessionFile()
+                .map(dialogueTool::unsavedChangesDialogue)
+                .orElseGet(dialogueTool::untitledUnsavedChangesDialogue);
 
-            dialogue.showDialogue();
-
-            return switch (dialogue.getUserResponse()) {
+            return switch (dialogue.showDialogue()) {
                 case SAVE -> saveChanges();
                 case DISCARD -> true;
                 case CANCEL -> false;
@@ -267,8 +253,10 @@ public class GuiFileHandler {
     }
 
     private boolean saveChanges() {
-        if (model.hasSessionFile()) {
-            saveChangesInternal();
+        Optional<Path> file = model.getSessionFile();
+
+        if (file.isPresent()) {
+            saveChangesInternal(file.get());
 
             return true;
         } else {
@@ -277,22 +265,18 @@ public class GuiFileHandler {
     }
 
     private boolean saveChangesAs() {
-        Path file = chooseFile(FileDialogueType.SAVE_SESSION);
-
-        if (file == null) {
-            return false;
-        } else {
-            file = FileNameTool.ensureSessionFileHasSuffix(file);
-
-            model.setSessionFile(file);
-
-            return saveChangesInternal();
-        }
+        return chooseSaveFile()
+            .map(this::saveChangesAs)
+            .orElse(false);
     }
 
-    private boolean saveChangesInternal() {
-        Path file = model.getSessionFile();
+    private boolean saveChangesAs(final Path file) {
+        model.setSessionFile(file);
 
+        return saveChangesInternal(file);
+    }
+
+    private boolean saveChangesInternal(final Path file) {
         try {
             LOG.info("Saving file '{}'", file);
             sessionSerialiser.write(file, buildSessionState());

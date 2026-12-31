@@ -5,13 +5,8 @@
 package io.github.santulator.gui.dialogues;
 
 import java.nio.file.Path;
+import java.util.Optional;
 
 public interface FileDialogue {
-    void showChooser();
-
-    boolean isFileSelected();
-
-    Path getSelectedFile();
-
-    FileFormatType getFileFormatType();
+    Optional<Path> chooseFile();
 }

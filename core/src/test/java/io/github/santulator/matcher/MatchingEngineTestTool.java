@@ -10,9 +10,10 @@ import io.github.santulator.model.Person;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 
-import static java.util.stream.Collectors.toSet;
+import static java.util.stream.Collectors.toUnmodifiableSet;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 public class MatchingEngineTestTool {
@@ -20,7 +21,7 @@ public class MatchingEngineTestTool {
 
     private Set<GiverAssignment> restrictions;
 
-    private final Set<Set<GiverAssignment>> expectations = new HashSet<>();
+    private final Set<Optional<Set<GiverAssignment>>> expectations = new HashSet<>();
 
     public void setParticipants(final Person... participants) {
         this.participants = List.of(participants);
@@ -31,28 +32,27 @@ public class MatchingEngineTestTool {
     }
 
     public void setEmptyExpectations() {
-        expectations.add(null);
+        expectations.add(Optional.empty());
     }
 
     public void addExpectation(final PairSetTool expectation) {
-        expectations.add(expectation.toSet());
+        expectations.add(Optional.of(expectation.toSet()));
     }
 
     public void performValidation() {
         List<List<Person>> permutations = generatePermutations();
-        Set<Set<GiverAssignment>> matches = permutations.stream()
+        Set<Optional<Set<GiverAssignment>>> matches = permutations.stream()
             .map(list -> matchSet(participants, list, restrictions))
-            .collect(toSet());
+            .collect(toUnmodifiableSet());
 
         assertEquals(expectations, matches, "Match set");
     }
 
-    private Set<GiverAssignment> matchSet(final List<Person> givers, final List<Person> receivers, final Set<GiverAssignment> restrictions) {
+    private Optional<Set<GiverAssignment>> matchSet(final List<Person> givers, final List<Person> receivers, final Set<GiverAssignment> restrictions) {
         MatchingEngine engine = new MatchingEngine(givers, receivers, restrictions);
 
         return engine.findMatch()
-            .map(Set::copyOf)
-            .orElse(null);
+            .map(Set::copyOf);
     }
 
     private List<List<Person>> generatePermutations() {

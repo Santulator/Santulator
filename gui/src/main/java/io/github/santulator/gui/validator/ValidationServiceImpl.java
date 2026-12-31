@@ -16,7 +16,6 @@ import jakarta.inject.Singleton;
 
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 import java.util.Optional;
 import java.util.Set;
 import java.util.function.Function;
@@ -41,7 +40,7 @@ import static java.util.stream.Collectors.toUnmodifiableSet;
 
 @Singleton
 public class ValidationServiceImpl implements ValidationService {
-    private static final List<Function<List<ParticipantModel>, ValidationError>> VALIDATORS = List.of(
+    private static final List<Function<List<ParticipantModel>, Optional<ValidationError>>> VALIDATORS = List.of(
         ValidationServiceImpl::checkInitialState,
         ValidationServiceImpl::checkParticipantCount,
         ValidationServiceImpl::checkEmptyName,
@@ -60,69 +59,66 @@ public class ValidationServiceImpl implements ValidationService {
 
         return VALIDATORS.stream()
             .map(v -> v.apply(participants))
-            .filter(Objects::nonNull)
+            .flatMap(Optional::stream)
             .findFirst();
     }
 
-    private static ValidationError checkInitialState(final List<ParticipantModel> participants) {
+    private static Optional<ValidationError> checkInitialState(final List<ParticipantModel> participants) {
         if (participants.size() == 2 && isEmptyName(participants.getFirst())) {
-            return new ValidationError(VALIDATION_COUNT, 0);
+            return Optional.of(new ValidationError(VALIDATION_COUNT, 0));
         } else {
-            return null;
+            return Optional.empty();
         }
     }
 
-    private static ValidationError checkParticipantCount(final List<ParticipantModel> participants) {
+    private static Optional<ValidationError> checkParticipantCount(final List<ParticipantModel> participants) {
         long size = participantsStream(participants)
             .count();
 
         if (size <= 1) {
-            return new ValidationError(VALIDATION_COUNT, size);
+            return Optional.of(new ValidationError(VALIDATION_COUNT, size));
         } else {
-            return null;
+            return Optional.empty();
         }
     }
 
-    private static ValidationError checkEmptyName(final List<ParticipantModel> participants) {
+    private static Optional<ValidationError> checkEmptyName(final List<ParticipantModel> participants) {
         return participantsStream(participants)
             .filter(ValidationServiceImpl::isEmptyName)
             .map(p -> new ValidationError(VALIDATION_NAME, p.getRowNumber()))
-            .findFirst()
-            .orElse(null);
+            .findFirst();
     }
 
     private static boolean isEmptyName(final ParticipantModel participant) {
         return participant.getName().isEmpty();
     }
 
-    private static ValidationError checkUnprintableName(final List<ParticipantModel> participants) {
+    private static Optional<ValidationError> checkUnprintableName(final List<ParticipantModel> participants) {
         return participantsStream(participants)
             .map(ValidationServiceImpl::checkUnprintableName)
-            .filter(Objects::nonNull)
-            .findFirst()
-            .orElse(null);
+            .flatMap(Optional::stream)
+            .findFirst();
     }
 
-    private static ValidationError checkUnprintableName(final ParticipantModel participant) {
+    private static Optional<ValidationError> checkUnprintableName(final ParticipantModel participant) {
         String name = participant.getName();
         String unprintable = PrintableNameTool.findUnprintable(name);
 
         if (unprintable.isEmpty()) {
-            return null;
+            return Optional.empty();
         } else {
-            return new ValidationError(VALIDATION_NAME_UNPRINTABLE, name, participant.getRowNumber(), unprintable);
+            return Optional.of(new ValidationError(VALIDATION_NAME_UNPRINTABLE, name, participant.getRowNumber(), unprintable));
         }
     }
 
-    private static ValidationError checkDuplicateParticipant(final List<ParticipantModel> participants) {
+    private static Optional<ValidationError> checkDuplicateParticipant(final List<ParticipantModel> participants) {
         Map<String, List<ParticipantModel>> map = participants.stream()
             .collect(groupingBy(participantModel -> participantModel.getName().toLowerCase(CoreConstants.LOCALE)));
 
         return map.values().stream()
             .filter(v -> v.size() >= 2)
             .map(ValidationServiceImpl::duplicateError)
-            .findFirst()
-            .orElse(null);
+            .findFirst();
     }
 
     private static ValidationError duplicateError(final List<ParticipantModel> duplicates) {
@@ -132,16 +128,16 @@ public class ValidationServiceImpl implements ValidationService {
         return new ValidationError(VALIDATION_DUPLICATE, first.getName(), first.getRowNumber(), second.getRowNumber());
     }
 
-    private static ValidationError checkRoleCounts(final List<ParticipantModel> participants) {
+    private static Optional<ValidationError> checkRoleCounts(final List<ParticipantModel> participants) {
         long givers = roleCount(participants, ParticipantRole::isGiver);
         long receivers = roleCount(participants, ParticipantRole::isReceiver);
 
         if (givers > receivers) {
-            return new ValidationError(VALIDATION_MORE_GIVERS, givers, receivers);
+            return Optional.of(new ValidationError(VALIDATION_MORE_GIVERS, givers, receivers));
         } else if (receivers > givers) {
-            return new ValidationError(VALIDATION_MORE_RECEIVERS, receivers, givers);
+            return Optional.of(new ValidationError(VALIDATION_MORE_RECEIVERS, receivers, givers));
         } else {
-            return null;
+            return Optional.empty();
         }
     }
 
@@ -152,35 +148,32 @@ public class ValidationServiceImpl implements ValidationService {
             .count();
     }
 
-    private static ValidationError checkUnknownExclusion(final List<ParticipantModel> participants) {
+    private static Optional<ValidationError> checkUnknownExclusion(final List<ParticipantModel> participants) {
         Set<String> names = participantsStream(participants)
             .map(ParticipantModel::getName)
             .collect(toUnmodifiableSet());
 
         return participantsStream(participants)
             .map(p -> checkUnknownExclusion(names, p))
-            .filter(Objects::nonNull)
-            .findFirst()
-            .orElse(null);
+            .flatMap(Optional::stream)
+            .findFirst();
     }
 
-    private static ValidationError checkUnknownExclusion(final Set<String> names, final ParticipantModel participant) {
+    private static Optional<ValidationError> checkUnknownExclusion(final Set<String> names, final ParticipantModel participant) {
         return participant.getExclusions().stream()
             .filter(o -> !names.contains(o))
             .findFirst()
-            .map(n -> new ValidationError(VALIDATION_EXCLUSION_UNKNOWN, participant.getName(), participant.getRowNumber(), n))
-            .orElse(null);
+            .map(n -> new ValidationError(VALIDATION_EXCLUSION_UNKNOWN, participant.getName(), participant.getRowNumber(), n));
     }
 
-    private static ValidationError checkRepeatExclusion(final List<ParticipantModel> participants) {
+    private static Optional<ValidationError> checkRepeatExclusion(final List<ParticipantModel> participants) {
         return participantsStream(participants)
             .map(ValidationServiceImpl::checkRepeatExclusion)
-            .filter(Objects::nonNull)
-            .findFirst()
-            .orElse(null);
+            .flatMap(Optional::stream)
+            .findFirst();
     }
 
-    private static ValidationError checkRepeatExclusion(final ParticipantModel participant) {
+    private static Optional<ValidationError> checkRepeatExclusion(final ParticipantModel participant) {
         Map<String, Long> counts = participant.getExclusions().stream()
             .collect(groupingBy(identity(), counting()));
 
@@ -188,19 +181,17 @@ public class ValidationServiceImpl implements ValidationService {
             .filter(e -> e.getValue() > 1)
             .map(Map.Entry::getKey)
             .findFirst()
-            .map(n -> new ValidationError(VALIDATION_EXCLUSION_REPEAT, participant.getRowNumber(), n))
-            .orElse(null);
+            .map(n -> new ValidationError(VALIDATION_EXCLUSION_REPEAT, participant.getRowNumber(), n));
     }
 
-    private static ValidationError checkSelfExclusion(final List<ParticipantModel> participants) {
+    private static Optional<ValidationError> checkSelfExclusion(final List<ParticipantModel> participants) {
         return participantsStream(participants)
             .filter(p -> p.getExclusions().contains(p.getName()))
             .findFirst()
-            .map(p -> new ValidationError(VALIDATION_EXCLUSION_SELF, p.getRowNumber(), p.getName()))
-            .orElse(null);
+            .map(p -> new ValidationError(VALIDATION_EXCLUSION_SELF, p.getRowNumber(), p.getName()));
     }
 
-    private static ValidationError checkDrawPossible(final List<ParticipantModel> participants) {
+    private static Optional<ValidationError> checkDrawPossible(final List<ParticipantModel> participants) {
         Map<String, Person> people = participantsStream(participants)
             .map(p -> new Person(p.getName(), p.getRole()))
             .collect(toMap(Person::name, identity()));
@@ -210,12 +201,11 @@ public class ValidationServiceImpl implements ValidationService {
             .flatMap(p -> restrictions(people, p))
             .collect(toUnmodifiableSet());
         MatchingEngine engine = new MatchingEngine(givers, receivers, restrictions);
-        Optional<?> match = engine.findMatch();
 
-        if (match.isPresent()) {
-            return null;
+        if (engine.findMatch().isPresent()) {
+            return Optional.empty();
         } else {
-            return new ValidationError(VALIDATION_DRAW_IMPOSSIBLE);
+            return Optional.of(new ValidationError(VALIDATION_DRAW_IMPOSSIBLE));
         }
     }
 

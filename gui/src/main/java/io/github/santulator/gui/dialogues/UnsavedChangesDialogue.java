@@ -7,11 +7,9 @@ package io.github.santulator.gui.dialogues;
 import io.github.santulator.gui.common.UnsavedResponse;
 import io.github.santulator.gui.i18n.I18nKey;
 import io.github.santulator.gui.i18n.I18nManager;
-import io.github.santulator.session.FileNameTool;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
 
-import java.nio.file.Path;
 import java.util.LinkedHashMap;
 import java.util.Map;
 
@@ -20,26 +18,23 @@ import static io.github.santulator.gui.i18n.I18nKey.FILE_DISCARD;
 import static io.github.santulator.gui.i18n.I18nKey.FILE_MODIFIED;
 import static io.github.santulator.gui.i18n.I18nKey.FILE_SAVE;
 import static io.github.santulator.gui.i18n.I18nKey.FILE_UNSAVED;
-import static io.github.santulator.gui.i18n.I18nKey.MAIN_WINDOW_UNTITLED;
 import static io.github.santulator.gui.view.CssTool.applyCss;
 
 public class UnsavedChangesDialogue {
     private static final String ALERT_ID = "unsavedChanges";
 
-    private final Path file;
+    private final String filename;
 
     private final I18nManager i18nManager;
 
-    private UnsavedResponse result;
-
-    public UnsavedChangesDialogue(final Path file, final I18nManager i18nManager) {
-        this.file = file;
+    public UnsavedChangesDialogue(final String filename, final I18nManager i18nManager) {
+        this.filename = filename;
         this.i18nManager = i18nManager;
     }
 
-    public void showDialogue() {
+    public UnsavedResponse showDialogue() {
         Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-        String message = i18nManager.text(FILE_MODIFIED, filename());
+        String message = i18nManager.text(FILE_MODIFIED, filename);
         Map<ButtonType, UnsavedResponse> map = unsavedResponseMap();
 
         alert.setTitle(i18nManager.text(FILE_UNSAVED));
@@ -48,21 +43,9 @@ public class UnsavedChangesDialogue {
         alert.getDialogPane().setId(ALERT_ID);
         applyCss(alert);
 
-        result = alert.showAndWait()
+        return alert.showAndWait()
             .map(map::get)
             .orElse(UnsavedResponse.CANCEL);
-    }
-
-    private String filename() {
-        if (file == null) {
-            return i18nManager.text(MAIN_WINDOW_UNTITLED);
-        } else {
-            return FileNameTool.filename(file);
-        }
-    }
-
-    public UnsavedResponse getUserResponse() {
-        return result;
     }
 
     private Map<ButtonType, UnsavedResponse> unsavedResponseMap() {
